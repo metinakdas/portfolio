@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "title": "Metin Akdaş — Software Developer",
+    "description": "Portfolio of Metin Akdaş, a software developer building web applications with .NET Core and Angular."
+  },
+  "nav": {
+    "about": "About",
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education",
+    "contact": "Contact",
+    "menu": "Menu",
+    "language": "Language"
+  },
+  "hero": {
+    "titleLine1": "Hi, I'm Metin",
+    "titleLine2": "Software Developer",
+    "description": "Computer engineer from Kocaeli, Türkiye. I build web applications with .NET Core and Angular — clean, object-oriented and (almost) bug-free.",
+    "primaryAction": "Contact me",
+    "secondaryAction": "View experience",
+    "sticker": "Hello world!"
+  },
+  "about": {
+    "title": "Who am I? That's a great question...",
+    "introCard": "Welcome! I'm <hl>Metin Akdaş</hl>, a software developer with a Computer Engineering degree.",
+    "introSticker": "Hello, fellow developers!",
+    "valuesCard": "I don't promise golden mountains, but I <hl>honestly</hl> try to leave every codebase a little better than I found it.",
+    "valuesSticker": "Probably fewer bugs",
+    "secondTitle": "I Build Things. Web Things. Trust Me.",
+    "skillsCard": "I develop <hl>web applications</hl> with an object-oriented mindset — from the database all the way to the browser.",
+    "skillsSticker": "Code for everyone",
+    "facts": {
+      "location": {
+        "quote": "Writing code from Kocaeli, on the shore of the Marmara Sea.",
+        "label": "Kocaeli, Türkiye",
+        "tag": "Location"
+      },
+      "degree": {
+        "quote": "Four years, one degree, countless semicolons.",
+        "label": "Computer Engineering",
+        "tag": "B.Sc."
+      },
+      "community": {
+        "quote": "I spent a year volunteering alongside fellow developers.",
+        "label": "Google Developer Student Club",
+        "tag": "Volunteer"
+      },
+      "oop": {
+        "quote": "Everything is an object. Even this window.",
+        "label": "Object-Oriented Programming",
+        "tag": "Mindset"
+      },
+      "english": {
+        "quote": "I read the docs in English, and the stack traces too.",
+        "label": "English",
+        "tag": "Intermediate"
+      },
+      "security": {
+        "quote": "Three security trainings taught me how things break.",
+        "label": "Security Trainings",
+        "tag": "Curious"
+      }
+    }
+  },
+  "experience": {
+    "title": "Curiosity to the max, bugs to the minimum",
+    "technologiesLabel": "Technologies",
+    "items": {
+      "medyaBaba": {
+        "company": "Medya Baba",
+        "role": "Software Development Intern",
+        "location": "İzmit, Kocaeli",
+        "description": "Built a currency calculator project: added live exchange rates to the website and integrated a currency converter tool."
+      },
+      "seyirMobilSummer": {
+        "company": "Seyir Mobil",
+        "role": "Software Development Intern",
+        "location": "Derince, Kocaeli",
+        "description": "Developed a to-do list project and a number guessing game."
+      },
+      "seyirMobilLongTerm": {
+        "company": "Seyir Mobil",
+        "role": "Long-Term Software Development Intern",
+        "location": "Derince, Kocaeli",
+        "description": "Worked on the incoming work items of the company's in-house projects."
+      }
+    }
+  },
+  "skills": {
+    "title": "My Bug Busters",
+    "description": "I code with <hl>.NET Core</hl>, <hl>Angular</hl> and <hl>MSSQL</hl> to make things not just work, but fly. From design to launch, (almost) bug-free.",
+    "certificatesTitle": "Certified curiosity",
+    "certificateTag": "Certificate",
+    "certificates": {
+      "penetrationTesting": "Penetration Testing Training",
+      "webSecurity": "Web Security Training",
+      "whiteHat": "White Hat Hacker Training"
+    }
+  },
+  "education": {
+    "title": "Where I learned the ropes",
+    "detailsLabel": "Details",
+    "items": {
+      "university": {
+        "title": "Bachelor's",
+        "subtitle": "Zonguldak Bülent Ecevit University",
+        "details": ["Faculty of Engineering", "Computer Engineering", "Bachelor's degree", "Zonguldak, Türkiye"]
+      },
+      "highSchool": {
+        "title": "High School",
+        "subtitle": "İzmit Mimar Sinan Anatolian High School",
+        "details": ["Anatolian high school", "High school diploma", "İzmit, Kocaeli"]
+      },
+      "volunteer": {
+        "title": "Community",
+        "subtitle": "Google Developer Student Club",
+        "details": ["Volunteer work", "Student developer community", "One academic year"]
+      }
+    }
+  },
+  "contact": {
+    "title": "Hey buddy! Let's work together",
+    "subtitle": "Got a project, a role or just a question? Drop me a line.",
+    "nameLabel": "Your name",
+    "namePlaceholder": "Name",
+    "emailLabel": "Enter your email",
+    "emailPlaceholder": "you@example.com",
+    "messageLabel": "Anything I should know about",
+    "messagePlaceholder": "Message",
+    "submit": "Send message",
+    "mailSubject": "Portfolio contact from {{name}}",
+    "sticker": "I'm here!",
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageRequired": "Please write a message."
+    },
+    "social": {
+      "linkedin": "LinkedIn",
+      "email": "Email"
+    }
+  },
+  "footer": {
+    "rights": "© {{year}} Metin Akdaş. All rights reserved."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "action": "Back to home"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "title": "Metin Akdaş — Yazılım Geliştirici",
+    "description": ".NET Core ve Angular ile web uygulamaları geliştiren yazılım geliştirici Metin Akdaş'ın portföyü."
+  },
+  "nav": {
+    "about": "Hakkımda",
+    "experience": "Deneyim",
+    "skills": "Yetenekler",
+    "education": "Eğitim",
+    "contact": "İletişim",
+    "menu": "Menü",
+    "language": "Dil"
+  },
+  "hero": {
+    "titleLine1": "Selam, ben Metin",
+    "titleLine2": "Yazılım Geliştirici",
+    "description": "Kocaeli'den bir bilgisayar mühendisiyim. .NET Core ve Angular ile temiz, nesne yönelimli ve (neredeyse) hatasız web uygulamaları geliştiriyorum.",
+    "primaryAction": "Bana ulaş",
+    "secondaryAction": "Deneyimi gör",
+    "sticker": "Merhaba dünya!"
+  },
+  "about": {
+    "title": "Ben kimim? Güzel soru...",
+    "introCard": "Hoş geldin! Ben <hl>Metin Akdaş</hl>, Bilgisayar Mühendisliği mezunu bir yazılım geliştiriciyim.",
+    "introSticker": "Selam, geliştirici dostlar!",
+    "valuesCard": "Altın dağlar vaat etmiyorum; ama dokunduğum her kod tabanını <hl>dürüstçe</hl> bulduğumdan biraz daha iyi bırakmaya çalışıyorum.",
+    "valuesSticker": "Muhtemelen daha az bug",
+    "secondTitle": "Bir Şeyler Yapıyorum. Web Şeyleri. Güven Bana.",
+    "skillsCard": "Nesne yönelimli bir bakışla, veritabanından tarayıcıya kadar <hl>web uygulamaları</hl> geliştiriyorum.",
+    "skillsSticker": "Herkes için kod",
+    "facts": {
+      "location": {
+        "quote": "Kodlarımı Kocaeli'den, Marmara kıyısından yazıyorum.",
+        "label": "Kocaeli, Türkiye",
+        "tag": "Konum"
+      },
+      "degree": {
+        "quote": "Dört yıl, bir diploma, sayısız noktalı virgül.",
+        "label": "Bilgisayar Mühendisliği",
+        "tag": "Lisans"
+      },
+      "community": {
+        "quote": "Bir yıl boyunca geliştirici arkadaşlarımla gönüllü çalıştım.",
+        "label": "Google Developer Student Club",
+        "tag": "Gönüllü"
+      },
+      "oop": {
+        "quote": "Her şey bir nesnedir. Bu pencere bile.",
+        "label": "Nesne Yönelimli Programlama",
+        "tag": "Bakış açısı"
+      },
+      "english": {
+        "quote": "Dokümanları İngilizce okurum, hata çıktılarını da.",
+        "label": "İngilizce",
+        "tag": "Orta seviye"
+      },
+      "security": {
+        "quote": "Üç güvenlik eğitimi bana işlerin nasıl bozulduğunu öğretti.",
+        "label": "Güvenlik Eğitimleri",
+        "tag": "Meraklı"
+      }
+    }
+  },
+  "experience": {
+    "title": "Merak en üst seviyede, bug en alt seviyede",
+    "technologiesLabel": "Teknolojiler",
+    "items": {
+      "medyaBaba": {
+        "company": "Medya Baba",
+        "role": "Yazılım Geliştirme Stajyeri",
+        "location": "İzmit, Kocaeli",
+        "description": "Kur Hesaplama projesi geliştirildi: web sitesine canlı döviz kuru bilgileri eklendi ve bir döviz çevirme aracı entegre edildi."
+      },
+      "seyirMobilSummer": {
+        "company": "Seyir Mobil",
+        "role": "Yazılım Geliştirme Stajyeri",
+        "location": "Derince, Kocaeli",
+        "description": "To Do List projesi ve Sayı Tahmin oyunu projesi geliştirildi."
+      },
+      "seyirMobilLongTerm": {
+        "company": "Seyir Mobil",
+        "role": "Uzun Dönem Yazılım Geliştirme Stajyeri",
+        "location": "Derince, Kocaeli",
+        "description": "Şirket içi projelerde gelen maddeler üzerinde çalışıldı."
+      }
+    }
+  },
+  "skills": {
+    "title": "Bug Avcılarım",
+    "description": "İşlerin sadece çalışması değil, uçması için <hl>.NET Core</hl>, <hl>Angular</hl> ve <hl>MSSQL</hl> ile kod yazıyorum. Tasarımdan yayına, (neredeyse) hatasız.",
+    "certificatesTitle": "Sertifikalı merak",
+    "certificateTag": "Sertifika",
+    "certificates": {
+      "penetrationTesting": "Sızma Testi Eğitimi",
+      "webSecurity": "Web Güvenliği Eğitimi",
+      "whiteHat": "Beyaz Şapkalı Hacker Eğitimi"
+    }
+  },
+  "education": {
+    "title": "İşi öğrendiğim yerler",
+    "detailsLabel": "Detaylar",
+    "items": {
+      "university": {
+        "title": "Lisans",
+        "subtitle": "Zonguldak Bülent Ecevit Üniversitesi",
+        "details": ["Mühendislik Fakültesi", "Bilgisayar Mühendisliği", "Lisans derecesi", "Zonguldak, Türkiye"]
+      },
+      "highSchool": {
+        "title": "Lise",
+        "subtitle": "İzmit Mimar Sinan Anadolu Lisesi",
+        "details": ["Anadolu lisesi", "Lise diploması", "İzmit, Kocaeli"]
+      },
+      "volunteer": {
+        "title": "Topluluk",
+        "subtitle": "Google Developer Student Club",
+        "details": ["Gönüllü çalışma", "Öğrenci geliştirici topluluğu", "Bir akademik yıl"]
+      }
+    }
+  },
+  "contact": {
+    "title": "Selam dostum! Hadi birlikte çalışalım",
+    "subtitle": "Bir proje, bir pozisyon ya da sadece bir soru mu var? Bana yaz.",
+    "nameLabel": "Adın",
+    "namePlaceholder": "Ad",
+    "emailLabel": "E-posta adresin",
+    "emailPlaceholder": "sen@ornek.com",
+    "messageLabel": "Bilmem gereken her şey",
+    "messagePlaceholder": "Mesaj",
+    "submit": "Mesaj gönder",
+    "mailSubject": "Portföy üzerinden iletişim: {{name}}",
+    "sticker": "Buradayım!",
+    "errors": {
+      "nameRequired": "Lütfen adını yaz.",
+      "emailInvalid": "Lütfen geçerli bir e-posta adresi gir.",
+      "messageRequired": "Lütfen bir mesaj yaz."
+    },
+    "social": {
+      "linkedin": "LinkedIn",
+      "email": "E-posta"
+    }
+  },
+  "footer": {
+    "rights": "© {{year}} Metin Akdaş. Tüm hakları saklıdır."
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "action": "Ana sayfaya dön"
+  }
+}
