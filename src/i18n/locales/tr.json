@@ -1,150 +1,368 @@
 {
   "meta": {
-    "title": "Metin Akdaş — Yazılım Geliştirici",
-    "description": ".NET Core ve Angular ile web uygulamaları geliştiren yazılım geliştirici Metin Akdaş'ın portföyü."
+    "title": "Metin Akdaş | Yazılım Geliştiricisi (.NET Core, Angular)",
+    "description": "Metin Akdaş'ın portföyü: Seyir Mobil'de .NET Core ve Angular ile web uygulamaları geliştiren Kocaelili bilgisayar mühendisi. Projeler, deneyim ve iletişim."
   },
   "nav": {
     "about": "Hakkımda",
     "experience": "Deneyim",
+    "projects": "Projeler",
     "skills": "Yetenekler",
-    "education": "Eğitim",
+    "resume": "Sertifikalar",
     "contact": "İletişim",
+    "blog": "Blog",
     "menu": "Menü",
-    "language": "Dil"
+    "language": "Dil",
+    "home": "Ana sayfa",
+    "soonNote": "yakında!",
+    "bookCall": "Görüşme planla",
+    "main": "Ana menü"
+  },
+  "common": {
+    "soon": "YAKINDA",
+    "loading": "Yükleniyor…",
+    "loadError": "Sayfanın devamı yüklenemedi. Bağlantını kontrol edip tekrar dener misin?",
+    "reload": "Yeniden yükle"
+  },
+  "social": {
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "email": "E-posta"
+  },
+  "stickers": {
+    "hello": "Selam, yabancı!",
+    "promise": "Söz, hata yok!",
+    "coffee": "Kahveyle çalışır"
   },
   "hero": {
-    "titleLine1": "Selam, ben Metin",
-    "titleLine2": "Yazılım Geliştirici",
-    "description": "Kocaeli'den bir bilgisayar mühendisiyim. .NET Core ve Angular ile temiz, nesne yönelimli ve (neredeyse) hatasız web uygulamaları geliştiriyorum.",
+    "titleLine1": "<doodle1_doodle2_bearMobile>Yazılım</doodle1_doodle2_bearMobile> <doodle3_bear_alienMobile>Geliştiricisi</doodle3_bear_alienMobile>",
+    "titleLine2": "<frog_alien>Metin</frog_alien> Akdaş",
+    "description": "Kocaeli'den bir bilgisayar mühendisi. Seyir Mobil'de yazılım geliştirici olarak .NET Core ve Angular ile web uygulamaları geliştiriyorum; önce mimariyi kuruyor, sonra kodu yazıyorum.",
     "primaryAction": "Bana ulaş",
-    "secondaryAction": "Deneyimi gör",
-    "sticker": "Merhaba dünya!"
+    "secondaryAction": "Blogum",
+    "scrollDown": "Aşağı kaydır"
   },
   "about": {
-    "title": "Ben kimim? Güzel soru...",
-    "introCard": "Hoş geldin! Ben <hl>Metin Akdaş</hl>, Bilgisayar Mühendisliği mezunu bir yazılım geliştiriciyim.",
-    "introSticker": "Selam, geliştirici dostlar!",
-    "valuesCard": "Altın dağlar vaat etmiyorum; ama dokunduğum her kod tabanını <hl>dürüstçe</hl> bulduğumdan biraz daha iyi bırakmaya çalışıyorum.",
-    "valuesSticker": "Muhtemelen daha az bug",
-    "secondTitle": "Bir Şeyler Yapıyorum. Web Şeyleri. Güven Bana.",
-    "skillsCard": "Nesne yönelimli bir bakışla, veritabanından tarayıcıya kadar <hl>web uygulamaları</hl> geliştiriyorum.",
-    "skillsSticker": "Herkes için kod",
-    "facts": {
-      "location": {
-        "quote": "Kodlarımı Kocaeli'den, Marmara kıyısından yazıyorum.",
-        "label": "Kocaeli, Türkiye",
-        "tag": "Konum"
-      },
-      "degree": {
-        "quote": "Dört yıl, bir diploma, sayısız noktalı virgül.",
-        "label": "Bilgisayar Mühendisliği",
-        "tag": "Lisans"
-      },
-      "community": {
-        "quote": "Bir yıl boyunca geliştirici arkadaşlarımla gönüllü çalıştım.",
-        "label": "Google Developer Student Club",
-        "tag": "Gönüllü"
-      },
-      "oop": {
-        "quote": "Her şey bir nesnedir. Bu pencere bile.",
-        "label": "Nesne Yönelimli Programlama",
-        "tag": "Bakış açısı"
-      },
-      "english": {
-        "quote": "Dokümanları İngilizce okurum, hata çıktılarını da.",
-        "label": "İngilizce",
-        "tag": "Orta seviye"
-      },
-      "security": {
-        "quote": "Üç güvenlik eğitimi bana işlerin nasıl bozulduğunu öğretti.",
-        "label": "Güvenlik Eğitimleri",
-        "tag": "Meraklı"
-      }
+    "title": "<quote>Hakkımda:</quote> <circle>kimim,</circle> neler <eyes>yaparım?</eyes>",
+    "introCard": "Selam, ben <hl>Metin</hl>; Kocaeli'den bir bilgisayar mühendisiyim, Seyir Mobil'de yazılım geliştiriyorum.",
+    "valuesCard": "Her satırı, onu altı ay sonra okuyacak kişiyi düşünerek yazarım. Genelde o kişi <hl>ben</hl> oluyorum, o yüzden kodu <hl>temiz</hl> tutarım.",
+    "secondTitle": "<quote>Yapay</quote> <cool>zekâ</cool> ile nasıl <bombMobile_bomb>çalışıyorum?</bombMobile_bomb>",
+    "workCard": "<hl>Agent</hl>'lar kuruyor, RAG ile modelleri gerçek veriye bağlıyor, <hl>dil modelleri</hl> geliştiriyorum."
+  },
+  "wall": {
+    "me": {
+      "title": "Metin Akdaş",
+      "role": "Yazılım <hl>Geliştiricisi</hl>",
+      "thought": "Önce tasarlarım, sonra kodlarım."
+    },
+    "hometown": {
+      "title": "Kocaeli",
+      "role": "<hl>Ana</hl> üs",
+      "thought": "41 plaka, sıfır trafik sabrı."
+    },
+    "aiCoding": {
+      "title": "Yapay zekâ ile kodlama",
+      "role": "<hl>İkili</hl> programlama",
+      "thought": "Kodu birlikte yazıyoruz, testleri ben okuyorum."
+    },
+    "graduate": {
+      "title": "Bilgisayar Müh.",
+      "role": "<hl>2025</hl> mezunu",
+      "thought": "Diploma geldi, debug devam ediyor."
+    },
+    "agents": {
+      "title": "AI Agent'ları",
+      "role": "<hl>Otonom</hl> iş akışları",
+      "thought": "Mimariyi ben kurarım, agent'lar uygular."
+    },
+    "llm": {
+      "title": "Dil modelleri",
+      "role": "LLM ile <hl>model</hl> kurmak",
+      "thought": "Artık token token düşünüyorum."
+    },
+    "rag": {
+      "title": "RAG",
+      "role": "<hl>Uydurmayan</hl> yapay zekâ",
+      "thought": "Kaynağın yoksa cevap da yok."
+    },
+    "prompt": {
+      "title": "Prompt mühendisliği",
+      "role": "Doğru <hl>soruyu</hl> sormak",
+      "thought": "Tek kelime değişti, çıktı uçtu."
+    },
+    "review": {
+      "title": "Kod incelemesi",
+      "role": "Önce <hl>yapay zekâ</hl>, sonra ben",
+      "thought": "İlk incelemeyi yapay zekâ yapar, son kararı ben veririm."
+    },
+    "sideProjects": {
+      "title": "Yan projeler",
+      "role": "<hl>Her zaman</hl> açık",
+      "thought": "Evet, bu siteyi de ben kodladım."
     }
   },
   "experience": {
-    "title": "Merak en üst seviyede, bug en alt seviyede",
-    "technologiesLabel": "Teknolojiler",
+    "title": "<pencil>Deneyimlerim</pencil> ve <underline_hand_handMobile>eğitimim</underline_hand_handMobile>",
+    "cta": "LinkedIn'de gör",
+    "present": "Devam ediyor",
     "items": {
+      "seyirDeveloper": {
+        "title": "Yazılım Geliştirici",
+        "description": "Hibrit bir ekipte <hl>.NET Core</hl> ve Angular ile web uygulamaları geliştiriyor ve iyileştiriyorum; veritabanından tarayıcıya."
+      },
+      "seyirIntern": {
+        "title": "Uzun Dönem Stajyer",
+        "description": "Şirket içi projelerin gerçek iş maddeleri üzerinde <hl>C#</hl>, .NET ve Angular ile çalıştım; OOP'mi geliştirdim."
+      },
+      "seyirVolunteer": {
+        "title": "Gönüllü Stajyer",
+        "description": "<hl>Angular</hl>, jQuery ve Bootstrap ile yapılacaklar listesi uygulaması ve sayı tahmin oyunu geliştirdim."
+      },
+      "dscLeader": {
+        "title": "Organizasyon Lideri",
+        "description": "Bülent Ecevit Üniversitesi'nde Google Developer Student Club'ı <hl>çekirdek ekiple</hl> birlikte yönettim."
+      },
+      "yavuzlar": {
+        "title": "Takım Üyesi",
+        "description": "Siber Vatan eğitimini başarıyla tamamlayınca programın <hl>web güvenliği</hl> takımı Yavuzlar'a katıldım; bir uygulamanın nasıl kırıldığını bilmek, onu nasıl koruyacağımı öğretti."
+      },
       "medyaBaba": {
-        "company": "Medya Baba",
-        "role": "Yazılım Geliştirme Stajyeri",
-        "location": "İzmit, Kocaeli",
-        "description": "Kur Hesaplama projesi geliştirildi: web sitesine canlı döviz kuru bilgileri eklendi ve bir döviz çevirme aracı entegre edildi."
+        "title": "Gönüllü Stajyer",
+        "description": "HTML, CSS ve JavaScript ile canlı <hl>döviz kurları</hl> gösteren bir kur hesaplama ve çevirme aracı geliştirdim."
       },
-      "seyirMobilSummer": {
-        "company": "Seyir Mobil",
-        "role": "Yazılım Geliştirme Stajyeri",
-        "location": "Derince, Kocaeli",
-        "description": "To Do List projesi ve Sayı Tahmin oyunu projesi geliştirildi."
+      "siberVatan": {
+        "title": "Siber Güvenlik Eğitimi",
+        "description": "Siber Vatan programında on ay boyunca <hl>siber güvenlik</hl> eğitimi aldım ve eğitimi başarıyla tamamladım."
       },
-      "seyirMobilLongTerm": {
-        "company": "Seyir Mobil",
-        "role": "Uzun Dönem Yazılım Geliştirme Stajyeri",
-        "location": "Derince, Kocaeli",
-        "description": "Şirket içi projelerde gelen maddeler üzerinde çalışıldı."
+      "university": {
+        "title": "Bilgisayar Mühendisliği",
+        "description": "Algoritmalardan veritabanlarına temeli burada attım; <hl>GDSC</hl>'yi yönetirken topluluk kurmayı da öğrendim."
+      }
+    },
+    "now": "Şu an burada!"
+  },
+  "projects": {
+    "title": "Hobi <underline_sparkle>projelerim</underline_sparkle>",
+    "description": "Hobi olarak, boş zamanlarımda kendi derdime çare olan şeyler yazıyorum: rota planlayan bir yapay zekâ, adil takım kurası, zamları önceden haber veren radarlar ve bir amiral battı.",
+    "featured": "Gözbebeğim",
+    "live": "Canlı gör",
+    "github": "GitHub",
+    "ask": "Detayları sor",
+    "status": {
+      "live": "Yayında",
+      "openSource": "Açık kaynak",
+      "wip": "Yapım aşamasında",
+      "private": "Kişisel proje"
+    },
+    "items": {
+      "rotaDefteri": {
+        "title": "Rota Defteri",
+        "tagline": "Yapay zekâ destekli sosyal seyahat defteri",
+        "description": "Rotalarını paylaştığın, başkalarınınkini keşfedip beğendiğin bir seyahat ağı. Yapay zekâ asistanı (Ollama + <hl>RAG</hl>) OpenStreetMap, Wikipedia ve Wikidata'dan gerçek tarihi yerleri, doğayı, restoranları ve otelleri toplayıp rotayı yalnızca bunlardan çiziyor; uydurma koordinat yok.",
+        "points": {
+          "realtime": "SignalR ile canlı beğeni, yorum, takip bildirimi ve çevrim içi sayacı",
+          "security": "JWT kimlik doğrulama, roller ve banlanan kullanıcıyı anında durduran global filtre",
+          "admin": "Şikâyet, moderasyon ve istatistik ekranlı yönetici paneli",
+          "map": "Leaflet haritası, sinyallerle durum yönetimi ve açık/koyu tema"
+        }
+      },
+      "evenside": {
+        "title": "Evenside",
+        "tagline": "Halı saha için adil takım kurası",
+        "description": "FIFA tarzı oyuncu kartları, reyting ve mevki dengesini gözeten <hl>adil kura</hl> ve walkout tarzı kura töreni. Skorlar kurayı her maçta biraz daha isabetli yapıyor; 4v4'ten 11v11'e, altı dilde."
+      },
+      "battleship": {
+        "title": "Amiral Battı",
+        "tagline": "Yelken çağında retro piksel amiral battı",
+        "description": "Expo ile <hl>tek kod</hl>: web, iOS ve Android. Üç zorlukta yapay zekâ rakip, aynı cihazda iki kişi ya da sohbetli online odalar; altı dil (Arapça sağdan sola) ve gece/gündüz teması."
+      },
+      "tollRadar": {
+        "title": "Tarife Radarı",
+        "tagline": "Köprü ve otoyol ücretleri için erken uyarı",
+        "description": "KGM tarifelerini ve resmî duyuruları 30 dakikada bir okuyup ücretler değişmeden ya da bayramda geçişler <hl>ücretsiz</hl> olmadan önce haber veriyor. Haritalı ücret hesaplayıcısı var; altyapının tamamı ücretsiz."
+      },
+      "flightRadar": {
+        "title": "Flight Ticket",
+        "tagline": "Ucuz uçak bileti radarı",
+        "description": "Belirlediğim havalimanlarından kalkan biletleri 30 dakikada bir tarıyor, yalnızca gerçekten <hl>değerli</hl> bir fırsat bulunca Telegram'dan haber veriyor. Sunucusuz: motor GitHub Actions'ta, veri Cloudflare D1'de."
       }
     }
   },
   "skills": {
-    "title": "Bug Avcılarım",
-    "description": "İşlerin sadece çalışması değil, uçması için <hl>.NET Core</hl>, <hl>Angular</hl> ve <hl>MSSQL</hl> ile kod yazıyorum. Tasarımdan yayına, (neredeyse) hatasız.",
-    "certificatesTitle": "Sertifikalı merak",
-    "certificateTag": "Sertifika",
-    "certificates": {
-      "penetrationTesting": "Sızma Testi Eğitimi",
-      "webSecurity": "Web Güvenliği Eğitimi",
-      "whiteHat": "Beyaz Şapkalı Hacker Eğitimi"
-    }
+    "title": "<slash>Yeteneklerim</slash>",
+    "description": "Veritabanından tarayıcıya: <hl>.NET Core ve C#</hl> ile sağlam bir arka uç, <hl>Angular</hl> ile akıcı bir arayüz. Pinlere tıkla, kod üzerine notlarımı oku.",
+    "descriptionMobile": "Veritabanından tarayıcıya: <hl>.NET Core ve C#</hl> ile sağlam bir arka uç, <hl>Angular</hl> ile akıcı bir arayüz.",
+    "author": "Metin Akdaş",
+    "time": "12dk",
+    "close": "Kapat",
+    "quotes": {
+      "readLater": "Kod yazmak kolay; zor olan, altı ay sonra onu okumak.",
+      "teaWalk": "En iyi hata ayıklayıcı: bir bardak çay ve kısa bir yürüyüş.",
+      "order": "Önce çalıştır, sonra güzelleştir, en son hızlandır.",
+      "commitFix": "Commit mesajında sadece \"düzeltme\" yazıyorsa, bir şeyler hâlâ bozuktur.",
+      "tests": "Testi olmayan kod, iyimser bir tahminden ibarettir.",
+      "explain": "Problemi birine anlatabiliyorsan, yarısını çözmüşsündür."
+    },
+    "stackTitle": "Her gün elimin altındakiler",
+    "stackDescription": "Yapay zekâ çağında yeni teknolojilere geçiş hiç bu kadar hızlı olmamıştı; ben de hızlı öğrenip ayak uyduruyorum. Bugün bunlarla çalışıyorum, yarın yenisi çıkarsa ona da hazırım.",
+    "groups": {
+      "frontend": "Frontend",
+      "maps": "Harita ve 3B",
+      "backend": "Backend",
+      "database": "Veritabanı",
+      "mobile": "Mobil",
+      "tools": "Araçlar ve yapay zekâ"
+    },
+    "pinLabel": "Notu aç: {{preview}}"
   },
-  "education": {
-    "title": "İşi öğrendiğim yerler",
-    "detailsLabel": "Detaylar",
-    "items": {
-      "university": {
-        "title": "Lisans",
-        "subtitle": "Zonguldak Bülent Ecevit Üniversitesi",
-        "details": ["Mühendislik Fakültesi", "Bilgisayar Mühendisliği", "Lisans derecesi", "Zonguldak, Türkiye"]
+  "resume": {
+    "title": "Kilidi açılan <underline_sparkle>başarımlar</underline_sparkle>",
+    "description": "Her eğitim bir seviye atlatıyor. Güvenlikle başladım, yazılım ve yapay zekâyla devam ettim; dil tarafında İngilizcem orta seviyede ve gelişiyor.",
+    "unlocked": "AÇILDI",
+    "categories": {
+      "all": "Tümü",
+      "security": "Siber güvenlik",
+      "software": "Yazılım",
+      "ai": "Yapay zekâ",
+      "business": "Girişimcilik"
+    },
+    "achievements": {
+      "siberVatan": {
+        "name": "Siber Vatan Eğitimi",
+        "meta": "Eki 2021 – Ağu 2022"
       },
-      "highSchool": {
-        "title": "Lise",
-        "subtitle": "İzmit Mimar Sinan Anadolu Lisesi",
-        "details": ["Anadolu lisesi", "Lise diploması", "İzmit, Kocaeli"]
+      "webSecurity": {
+        "name": "Web Güvenliği Eğitimi",
+        "meta": "Cyrops · Şub 2022"
       },
-      "volunteer": {
-        "title": "Topluluk",
-        "subtitle": "Google Developer Student Club",
-        "details": ["Gönüllü çalışma", "Öğrenci geliştirici topluluğu", "Bir akademik yıl"]
+      "pentest": {
+        "name": "Sızma Testi Eğitimi",
+        "meta": "BgTek Cyber Security · Mar 2022"
+      },
+      "whiteHat": {
+        "name": "Beyaz Şapkalı Hacker Eğitimi",
+        "meta": "Cyrops · Kas 2022"
+      },
+      "csharp": {
+        "name": "C# Programlama",
+        "meta": "BTK Akademi · 2024"
+      },
+      "html5": {
+        "name": "HTML5 ile Web Geliştirme",
+        "meta": "BTK Akademi · 2024"
+      },
+      "ai": {
+        "name": "Yapay Zekâya İlk Adım",
+        "meta": "2024"
+      },
+      "entrepreneurship": {
+        "name": "Girişimcilik",
+        "meta": "KOSGEB · 2024"
       }
+    },
+    "language": {
+      "label": "DİL BECERİSİ",
+      "english": "İngilizce",
+      "turkish": "Türkçe",
+      "native": "Ana dil",
+      "beginner": "Başlangıç",
+      "intermediate": "Orta seviye",
+      "advanced": "İleri"
+    },
+    "next": {
+      "title": "Sıradaki başarım",
+      "note": "kilidi açılmayı bekliyor"
     }
   },
   "contact": {
-    "title": "Selam dostum! Hadi birlikte çalışalım",
-    "subtitle": "Bir proje, bir pozisyon ya da sadece bir soru mu var? Bana yaz.",
-    "nameLabel": "Adın",
-    "namePlaceholder": "Ad",
-    "emailLabel": "E-posta adresin",
-    "emailPlaceholder": "sen@ornek.com",
-    "messageLabel": "Bilmem gereken her şey",
-    "messagePlaceholder": "Mesaj",
-    "submit": "Mesaj gönder",
-    "mailSubject": "Portföy üzerinden iletişim: {{name}}",
-    "sticker": "Buradayım!",
-    "errors": {
-      "nameRequired": "Lütfen adını yaz.",
-      "emailInvalid": "Lütfen geçerli bir e-posta adresi gir.",
-      "messageRequired": "Lütfen bir mesaj yaz."
+    "title": "Bir selam <hand>yeter,</hand> <underline>yaz bana</underline>",
+    "titleStart": "Bir selam yeter,",
+    "titleEnd": "<underline>yaz bana</underline>",
+    "findMe": "BENİ\nBURADA\nBUL",
+    "benchName": "METİN",
+    "copyright": "© {{year}} Metin Akdaş. Tüm hakları saklıdır.",
+    "email": {
+      "orWrite": "ya da doğrudan yaz:",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "copyFailed": "Kopyalanamadı"
     },
-    "social": {
-      "linkedin": "LinkedIn",
-      "email": "E-posta"
+    "mail": {
+      "subject": "{{name}} kişisinden portföy mesajı",
+      "from": "Gönderen:",
+      "profile": "LinkedIn / Web:"
+    },
+    "form": {
+      "topic": "Konu ne?",
+      "topicPlaceholder": "Seç: proje sorusu, geri bildirim...",
+      "topicOptions": {
+        "meeting": "Görüşme talebi",
+        "project": "Projelerim hakkında soru",
+        "feedback": "Geri bildirim",
+        "tech": "Teknik sohbet",
+        "hello": "Sadece selam"
+      },
+      "name": "Adın",
+      "namePlaceholder": "Ad Soyad",
+      "email": "E-posta adresin",
+      "emailPlaceholder": "ornek@eposta.com",
+      "profile": "LinkedIn ya da web siten (isteğe bağlı)",
+      "profilePlaceholder": "linkedin.com/in/...",
+      "comments": "Mesajın",
+      "commentsPlaceholder": "Merhaba Metin, ...",
+      "submit": "Metin'e gönder",
+      "errors": {
+        "required": "Zorunlu alanlar eksik",
+        "email": "Geçersiz e-posta biçimi",
+        "comments": "En az 40 karakter"
+      }
     }
   },
-  "footer": {
-    "rights": "© {{year}} Metin Akdaş. Tüm hakları saklıdır."
+  "booking": {
+    "heading": "<hand>Konuşalım,</hand> <underline>görüşme planla</underline>",
+    "intro": "{{minutes}} dakikalık bir Google Meet görüşmesi. Sana uyan günü seç.",
+    "timeZoneTurkey": "Saatler Türkiye saatiyle (GMT+3).",
+    "timeZoneSame": "Saat dilimi: {{timeZone}} (Türkiye ile aynı saat).",
+    "timeZoneBehind": "Saatler senin saatinle ({{timeZone}}), Türkiye'den {{hours}} saat geride.",
+    "timeZoneAhead": "Saatler senin saatinle ({{timeZone}}), Türkiye'den {{hours}} saat ileride.",
+    "ownerTime": "TR {{time}}",
+    "ownerTimeSpoken": "Türkiye saatiyle {{time}}",
+    "previousMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "loading": "Boş saatler yükleniyor...",
+    "empty": "Önümüzdeki günlerde boş saat kalmadı. İletişim formundan bana yazabilirsin.",
+    "retry": "Tekrar dene",
+    "summary": "{{minutes}} dk · Google Meet",
+    "notes": "Neyi konuşmak istersin? (isteğe bağlı)",
+    "notesPlaceholder": "Kısaca gündemini yaz...",
+    "back": "Geri",
+    "confirm": "Görüşmeyi onayla",
+    "submitting": "Ayarlanıyor...",
+    "doneTitle": "Görüşme ayarlandı!",
+    "doneText": "Takvim daveti {{email}} adresine gönderildi. {{date}}, saat {{time}} görüşmek üzere.",
+    "openMeet": "Meet bağlantısını aç",
+    "errors": {
+      "load": "Boş saatler yüklenemedi.",
+      "slot_taken": "Seçtiğin saat az önce doldu. Lütfen başka bir saat seç.",
+      "rate_limited": "Kısa süre önce zaten bir görüşme ayarladın. Değişiklik için bana e-posta atabilirsin.",
+      "daily_full": "Bugünlük görüşme sayısı doldu. Yarın tekrar deneyebilir ya da bana e-posta atabilirsin.",
+      "invalid": "Bilgilerde bir sorun var. Kontrol edip tekrar dene.",
+      "server": "Bir şeyler ters gitti. Biraz sonra tekrar dene ya da bana e-posta at.",
+      "network": "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.",
+      "notesLength": "En fazla 1000 karakter"
+    },
+    "helloPrompt": "Uygun saat yok mu?",
+    "helloButton": "Mesaj yaz",
+    "done": "Tamam"
+  },
+  "popup": {
+    "close": "Kapat",
+    "dismiss": "Tamam, anladım",
+    "soon": "Blogum yolda! Çok yakında.",
+    "thanks": "Az kaldı! Mesajın e-posta uygulamanda hazır, sadece gönder'e bas."
   },
   "notFound": {
-    "title": "Sayfa bulunamadı",
+    "title": "Bu sayfa mevcut değil.",
     "action": "Ana sayfaya dön"
   }
 }

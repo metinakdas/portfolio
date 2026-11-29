@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>Metin Akdaş | Yazılım Geliştiricisi (.NET Core, Angular)</title>
+    <!-- Shown before JavaScript runs (search engines, link previews); the app keeps them in sync with the language afterwards. -->
+    <meta name="description" content="Metin Akdaş'ın portföyü: Seyir Mobil'de .NET Core ve Angular ile web uygulamaları geliştiren Kocaelili bilgisayar mühendisi. Projeler, deneyim ve iletişim." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Metin Akdaş" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Metin Akdaş | Yazılım Geliştiricisi (.NET Core, Angular)" />
+    <meta name="twitter:description" content="Metin Akdaş'ın portföyü: Seyir Mobil'de .NET Core ve Angular ile web uygulamaları geliştiren Kocaelili bilgisayar mühendisi. Projeler, deneyim ve iletişim." />
+    <meta name="author" content="Metin Akdaş" />
+    <meta name="robots" content="index, follow" />
+    <!--
+      The tags that need the site's own address (canonical, og:url, og:image,
+      twitter:image, the JSON-LD url) and sitemap.xml are added to the built
+      page by scripts/site-meta.mjs when EXPO_PUBLIC_SITE_URL is set.
+    -->
+    <!-- SITE_URL_TAGS -->
+    <script type="application/ld+json" id="person-schema">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Metin Akdaş",
+        "jobTitle": "Yazılım Geliştiricisi",
+        "description": "Seyir Mobil'de .NET Core ve Angular ile web uygulamaları geliştiren bilgisayar mühendisi.",
+        "worksFor": { "@type": "Organization", "name": "Seyir Mobil" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Kocaeli", "addressCountry": "TR" },
+        "knowsAbout": [".NET Core", "C#", "Angular", "TypeScript", "SQL Server", "React Native"],
+        "sameAs": ["https://www.linkedin.com/in/metinakdas/", "https://github.com/metinakdas"]
+      }
+    </script>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content="Metin Akdaş | Yazılım Geliştiricisi (.NET Core, Angular)" />
+    <meta property="og:description" content="Metin Akdaş'ın portföyü: Seyir Mobil'de .NET Core ve Angular ile web uygulamaları geliştiren Kocaelili bilgisayar mühendisi. Projeler, deneyim ve iletişim." />
+    <!--
+      The app waits for its fonts before the first render, so they are fetched
+      right away instead of after the JavaScript has started. Keep this list in
+      sync with src/constants/fontSources.web.ts. Low priority: nothing is drawn
+      with them until the JavaScript runs, so the first picture and the scripts go first.
+    -->
+    <!-- The largest image of the first screen (see HeroVideo.tsx). -->
+    <link rel="preload" href="/hero/scene-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+    <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/fonts/Knewave-Regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/fonts/Caveat-Bold.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/fonts/InterTight-Regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/fonts/InterTight-Medium.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/fonts/InterTight-SemiBold.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/fonts/InterTight-Bold.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background-color: #ffffff;
+      }
+      /* Scrolling happens inside the app's ScrollView. */
+      body {
+        overflow: hidden;
+      }
+      /*
+        What can be highlighted (dragging the mouse, Ctrl+A) is the real text
+        only. Pictures, drawings and animations belong to the page: they cannot
+        be selected or dragged out. Controls stay clickable and focusable, they
+        just don't turn blue. Links are not in this list on purpose: a link
+        inside a paragraph is text to read and copy; button-like links and the
+        menu opt out themselves. Text chrome without a role (badges, tags, the
+        calendar, button-like links) uses UNSELECTABLE from src/utils/layout.ts.
+      */
+      img,
+      svg,
+      canvas,
+      video {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+      button,
+      [role='button'],
+      [role='radio'],
+      [role='radiogroup'],
+      [role='tab'],
+      [role='img'],
+      [role='progressbar'] {
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      input,
+      textarea {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      /* No grey flash on tap (the controls have their own pressed states). */
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Touch screens: controls sink a little while pressed, as in an app. (scale, not transform: it adds to the transforms the app sets.) */
+      @media (hover: none) and (pointer: coarse) {
+        [role='button'],
+        [role='radio'],
+        [role='link'],
+        a[href] {
+          transition: scale 0.12s ease-out;
+        }
+        [role='button']:active,
+        [role='radio']:active,
+        [role='link']:active,
+        a[href]:active {
+          scale: 0.96;
+        }
+      }
+      /* Keyboard users always see where they are. */
+      :focus-visible {
+        outline: 3px solid #0b99ff;
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      /*
+        Visitors who ask their system for less motion: CSS animations and
+        transitions end at once (the app also holds back its video, Lottie and
+        Rive playback, see src/utils/motion.ts).
+      */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+      ::selection {
+        background-color: #ddfc69;
+        color: #000000;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+    <!--
+      First-load screen: shown by plain HTML and CSS before any JavaScript runs,
+      so there is no blank page while the bundle and the fonts download. It is a
+      skeleton of the first screen (menu, title, text, buttons, the rooftop
+      scene) as grey boxes with a light sweeping across them; the app calls
+      window.__loader.finish() when it is ready to draw (see src/App.tsx).
+      `--rem` follows the app's own fluid unit (src/hooks/useBreakpoint.ts).
+    -->
+    <style id="app-loader-style">
+      #app-loader {
+        --rem: calc(100vw / 90);
+        position: fixed;
+        inset: 0;
+        z-index: 2147483000;
+        overflow: hidden;
+        background: #ffffff;
+        transition: opacity 220ms ease;
+      }
+      @media (min-width: 1440px) {
+        #app-loader {
+          --rem: clamp(16px, calc(16px + (100vw - 1439px) * 2 / 661), 21px);
+        }
+      }
+      @media (max-width: 767px) {
+        #app-loader {
+          --rem: min(16px, calc(100vw / 24));
+        }
+      }
+      #app-loader.is-done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #app-loader .sk {
+        position: absolute;
+        left: 50%;
+        overflow: hidden;
+        border-radius: calc(0.75 * var(--rem));
+        background-color: #ececec;
+      }
+      /*
+        The light that sweeps across each box. A band moved with `transform`, so the
+        browser animates it on the compositor; animating a background position would
+        repaint every box on the main thread each frame, while the page is loading.
+      */
+      #app-loader .sk::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 60%;
+        background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0) 100%);
+        transform: translateX(-110%);
+        animation: app-loader-shimmer 1.4s linear infinite;
+        will-change: transform;
+      }
+      @keyframes app-loader-shimmer {
+        from {
+          transform: translateX(-110%);
+        }
+        to {
+          transform: translateX(180%);
+        }
+      }
+      /* Desktop: positions in rem from the top centre, as in HeroSection.tsx. */
+      #app-loader .sk-logo { top: calc(1.5 * var(--rem)); margin-left: calc(-41 * var(--rem)); width: calc(7 * var(--rem)); height: calc(2.4 * var(--rem)); }
+      #app-loader .sk-menu { top: calc(1.6 * var(--rem)); margin-left: calc(-26 * var(--rem)); width: calc(44 * var(--rem)); height: calc(2.2 * var(--rem)); }
+      #app-loader .sk-cta { top: calc(1.2 * var(--rem)); margin-left: calc(33 * var(--rem)); width: calc(8 * var(--rem)); height: calc(3 * var(--rem)); border-radius: calc(3 * var(--rem)); }
+      #app-loader .sk-line1 { top: calc(9.6 * var(--rem)); margin-left: calc(-26 * var(--rem)); width: calc(52 * var(--rem)); height: calc(5 * var(--rem)); }
+      #app-loader .sk-line2 { top: calc(15.6 * var(--rem)); margin-left: calc(-31 * var(--rem)); width: calc(62 * var(--rem)); height: calc(8.6 * var(--rem)); }
+      #app-loader .sk-text1 { top: calc(26.2 * var(--rem)); margin-left: calc(-15.5 * var(--rem)); width: calc(31 * var(--rem)); height: calc(1.1 * var(--rem)); border-radius: calc(0.4 * var(--rem)); }
+      #app-loader .sk-text2 { top: calc(28 * var(--rem)); margin-left: calc(-12 * var(--rem)); width: calc(24 * var(--rem)); height: calc(1.1 * var(--rem)); border-radius: calc(0.4 * var(--rem)); }
+      #app-loader .sk-button1 { top: calc(31.8 * var(--rem)); margin-left: calc(-9.6 * var(--rem)); width: calc(9 * var(--rem)); height: calc(3.4 * var(--rem)); border-radius: calc(3 * var(--rem)); }
+      #app-loader .sk-button2 { top: calc(31.8 * var(--rem)); margin-left: calc(0.6 * var(--rem)); width: calc(9 * var(--rem)); height: calc(3.4 * var(--rem)); border-radius: calc(3 * var(--rem)); }
+      /* The rooftop scene itself, exactly where HeroVideo.tsx draws it: the real picture shows as soon as it has downloaded, long before the app's JavaScript runs. */
+      #app-loader .sk-scene { top: calc(39.27 * var(--rem)); margin-left: calc(-48.53 * var(--rem)); width: calc(97.06 * var(--rem)); height: calc(44 * var(--rem)); border-radius: 0; overflow: hidden; }
+      #app-loader .sk-scene img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
+      /* Tablets: the hero is the desktop one, the menu bar is the phone one at its phone size (16px rem, see Navbar.tsx). */
+      @media (min-width: 768px) and (max-width: 991px) {
+        #app-loader .sk-logo { top: 17.6px; left: 19.5px; margin-left: 0; width: 96px; height: 36.8px; }
+        #app-loader .sk-menu { display: none; }
+        #app-loader .sk-cta { top: 16px; left: auto; right: 19.5px; margin-left: 0; width: 41.6px; height: 41.6px; border-radius: 12px; }
+      }
+      @media (max-width: 767px) {
+        #app-loader .sk-logo { top: calc(1.1 * var(--rem)); left: calc(1.22 * var(--rem)); margin-left: 0; width: calc(6 * var(--rem)); height: calc(2.3 * var(--rem)); }
+        #app-loader .sk-menu { display: none; }
+        #app-loader .sk-cta { top: calc(1 * var(--rem)); left: auto; right: calc(1.22 * var(--rem)); margin-left: 0; width: calc(2.6 * var(--rem)); height: calc(2.6 * var(--rem)); border-radius: calc(0.75 * var(--rem)); }
+        #app-loader .sk-line1 { top: calc(7.2 * var(--rem)); margin-left: calc(-9.5 * var(--rem)); width: calc(19 * var(--rem)); height: calc(2.3 * var(--rem)); }
+        #app-loader .sk-line2 { top: calc(10.1 * var(--rem)); margin-left: calc(-10.5 * var(--rem)); width: calc(21 * var(--rem)); height: calc(3.4 * var(--rem)); }
+        #app-loader .sk-text1 { top: calc(14.6 * var(--rem)); margin-left: calc(-10 * var(--rem)); width: calc(20 * var(--rem)); height: calc(0.9 * var(--rem)); }
+        #app-loader .sk-text2 { top: calc(16 * var(--rem)); margin-left: calc(-7.5 * var(--rem)); width: calc(15 * var(--rem)); height: calc(0.9 * var(--rem)); }
+        #app-loader .sk-button1 { display: none; }
+        #app-loader .sk-button2 { display: none; }
+        /* The scene at 1.5x the screen width (at most 40rem), as in HeroSection.tsx (phoneScene). */
+        #app-loader .sk-scene { top: calc(25 * var(--rem)); margin-left: calc(min(150vw, calc(40 * var(--rem))) / -2); width: min(150vw, calc(40 * var(--rem))); height: auto; aspect-ratio: 1800 / 823; }
+      }
+      /* Shown by loader.js if the page has still not started after a long wait or its script failed to load. */
+      #app-loader .loader-fail {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        width: min(340px, 82vw);
+        padding: 22px 24px;
+        border: 3px solid #000000;
+        border-radius: 20px;
+        background: #ffffff;
+        box-shadow: 6px 6px 0 0 #ddfc69, 6px 6px 0 3px #000000;
+        font: 600 16px/1.4 system-ui, sans-serif;
+        color: #000000;
+        text-align: center;
+      }
+      #app-loader .loader-fail[hidden] {
+        display: none;
+      }
+      #app-loader .loader-fail button {
+        padding: 10px 22px;
+        border: 0;
+        border-radius: 999px;
+        background: #000000;
+        color: #ffffff;
+        font: inherit;
+        cursor: pointer;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #app-loader .sk::after {
+          display: none;
+        }
+      }
+    </style>
+    <!-- Without JavaScript the skeleton would hide the note in <body> for good. -->
+    <noscript><style>#app-loader { display: none; }</style></noscript>
+  </head>
+
+  <body>
+    <noscript>
+      <main style="max-width: 40rem; margin: 3rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.5">
+        <h1>Metin Akdaş — Yazılım Geliştiricisi</h1>
+        <p>Kocaeli'den bir bilgisayar mühendisi. .NET Core ve Angular ile web uygulamaları geliştiriyorum.</p>
+        <p lang="en">Software developer from Kocaeli, Türkiye, building web applications with .NET Core and Angular.</p>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/metinakdas/">LinkedIn</a></li>
+          <li><a href="https://github.com/metinakdas">GitHub</a></li>
+          <li><a href="mailto:metinakdas41@gmail.com">metinakdas41@gmail.com</a></li>
+        </ul>
+        <p>Sitenin tamamı için JavaScript gerekir. / The full site needs JavaScript.</p>
+      </main>
+    </noscript>
+    <div id="root"></div>
+    <div id="app-loader" role="status" aria-live="polite" aria-label="Yükleniyor / Loading">
+      <div class="sk sk-logo"></div>
+      <div class="sk sk-menu"></div>
+      <div class="sk sk-cta"></div>
+      <div class="sk sk-line1"></div>
+      <div class="sk sk-line2"></div>
+      <div class="sk sk-text1"></div>
+      <div class="sk sk-text2"></div>
+      <div class="sk sk-button1"></div>
+      <div class="sk sk-button2"></div>
+      <div class="sk sk-scene"><img src="/hero/scene-poster.webp" alt="" fetchpriority="high" decoding="async" /></div>
+      <div class="loader-fail" id="app-loader-fail" role="alert" hidden>
+        <span>Sayfa yüklenemedi. Bağlantını kontrol edip tekrar dener misin?<br />The page couldn't load. Please check your connection and try again.</span>
+        <button type="button" id="app-loader-reload">Yeniden yükle / Reload</button>
+      </div>
+    </div>
+    <script src="/loader/loader.js"></script>
+  </body>
+</html>

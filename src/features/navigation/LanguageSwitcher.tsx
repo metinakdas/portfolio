@@ -1,66 +1,59 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '@/components/ui/AppText';
-import { colors, fonts, radius } from '@/constants/theme';
-import { SUPPORTED_LANGUAGES, changeLanguage, getCurrentLanguage, type AppLanguage } from '@/i18n';
+import { colors, fonts } from '@/constants/theme';
+import { useBreakpoint } from '@/hooks/useBreakpoint';
+import { SUPPORTED_LANGUAGES } from '@/i18n';
 
+import { useLanguageRadio } from './useLanguageRadio';
+
+/** TR / EN toggle styled like the design's outlined pills. */
 export function LanguageSwitcher() {
   const { t } = useTranslation();
-  const currentLanguage = getCurrentLanguage();
-
-  const handleSelect = (language: AppLanguage) => {
-    if (language !== currentLanguage) {
-      void changeLanguage(language);
-    }
-  };
+  const { rem } = useBreakpoint();
+  const { current: currentLanguage, radioProps } = useLanguageRadio(SUPPORTED_LANGUAGES);
 
   return (
-    <View style={styles.container} accessibilityRole="radiogroup" accessibilityLabel={t('nav.language')}>
+    <View
+      accessibilityRole="radiogroup"
+      accessibilityLabel={t('nav.language')}
+      style={{
+        flexDirection: 'row',
+        padding: 0.19 * rem,
+        borderRadius: 3.25 * rem,
+        borderWidth: 1,
+        borderColor: colors.black,
+        backgroundColor: colors.white,
+        boxShadow: `1px 3px 0px 0px ${colors.black}`,
+      }}
+    >
       {SUPPORTED_LANGUAGES.map((language) => {
         const isActive = language === currentLanguage;
         return (
           <Pressable
             key={language}
-            accessibilityRole="radio"
-            accessibilityState={{ checked: isActive }}
-            accessibilityLabel={language.toUpperCase()}
-            onPress={() => handleSelect(language)}
-            style={[styles.option, isActive && styles.optionActive]}
+            {...radioProps(language)}
+            style={{
+              paddingVertical: 0.3 * rem,
+              paddingHorizontal: 0.6 * rem,
+              borderRadius: 3.25 * rem,
+              backgroundColor: isActive ? colors.black : 'transparent',
+            }}
           >
-            <AppText style={[styles.label, isActive && styles.labelActive]}>{language.toUpperCase()}</AppText>
+            <AppText
+              style={{
+                fontFamily: fonts.bold,
+                fontSize: 0.8 * rem,
+                lineHeight: rem,
+                color: isActive ? colors.white : colors.black,
+              }}
+            >
+              {language.toUpperCase()}
+            </AppText>
           </Pressable>
         );
       })}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    padding: 3,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.ink,
-    backgroundColor: colors.paper,
-    boxShadow: `1px 3px 0px 0px ${colors.ink}`,
-  },
-  option: {
-    paddingVertical: 5,
-    paddingHorizontal: 11,
-    borderRadius: radius.pill,
-  },
-  optionActive: {
-    backgroundColor: colors.ink,
-  },
-  label: {
-    fontFamily: fonts.bold,
-    fontSize: 13,
-    lineHeight: 16,
-    color: colors.ink,
-  },
-  labelActive: {
-    color: colors.paper,
-  },
-});

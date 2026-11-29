@@ -1,51 +1,60 @@
-﻿export const colors = {
-  ink: '#000000',
-  text: '#212121',
-  paper: '#FFFFFF',
-  muted: '#8C8C8C',
-  line: '#E4E4E4',
-  lime: '#C5F82A',
-  blue: '#2D6BEA',
-  orange: '#F0622D',
-  purple: '#9B8AFB',
-  yellow: '#FFD84D',
-  sky: '#DCEBFF',
+import { Platform } from 'react-native';
+
+/** Site palette. */
+export const colors = {
+  black: '#000000',
+  ink: '#212121',
+  white: '#FFFFFF',
+  /** Decorative grey (borders, dots). Too light for text on white: use `grayText` there. */
+  gray: '#B9B9B9',
+  /** Secondary text: 5.3:1 on white (WCAG AA needs 4.5:1). */
+  grayText: '#6B6B6B',
+  lightGray: '#D4D4D4',
+  surface: '#F4F4F4',
+  blue: '#0B99FF',
+  cardBlue: '#038FEE',
+  orange: '#FF6638',
+  yellow: '#EBD22F',
+  lime: '#DDFC69',
+  limeSoft: '#D9F462',
+  mint: '#DFF6F3',
+  skySoft: '#CFE8FF',
+  peachSoft: '#FFD8CA',
+  butterSoft: '#F7EDA6',
+  lavenderSoft: '#E4DAFF',
   error: '#D92D20',
 } as const;
 
+/** Titan One covers the Turkish letters (ş, ğ, ı, İ), so both languages use one face. */
+const displayFamily = 'TitanOne_400Regular';
+
+/** Knewave lacks some Turkish letters (ğ); on web they fall back to Inter Tight. */
+const scriptFamily = Platform.select({
+  web: 'Knewave_400Regular, InterTight_700Bold',
+  default: 'Knewave_400Regular',
+});
+
 export const fonts = {
-  display: 'RammettoOne_400Regular',
+  display: displayFamily,
+  script: scriptFamily,
+  /** Handwritten notes (Caveat covers Turkish letters). */
+  hand: 'Caveat_700Bold',
   regular: 'InterTight_400Regular',
   medium: 'InterTight_500Medium',
   semiBold: 'InterTight_600SemiBold',
   bold: 'InterTight_700Bold',
 } as const;
 
-export const spacing = {
-  xs: 4,
-  sm: 8,
-  md: 16,
-  lg: 24,
-  xl: 40,
-  xxl: 72,
-  section: 120,
-} as const;
-
-export const radius = {
-  sm: 8,
-  md: 16,
-  lg: 24,
-  pill: 999,
-} as const;
-
+/** Viewport widths (px) where the layout changes. */
 export const breakpoints = {
-  mobile: 768,
-  tablet: 1100,
+  mobile: 767,
+  tablet: 991,
 } as const;
 
-export const layout = {
-  maxContentWidth: 1200,
-  navbarHeight: 80,
-} as const;
+/** Height (rem) of the desktop top bar (also how far it covers the page when scrolling to a section). */
+export const DESKTOP_NAV_HEIGHT_REM = 7;
+
+/** Height (rem) of the phone top bar. */
+export const NAVBAR_HEIGHT_REM = 5;
 
 export type ColorName = keyof typeof colors;

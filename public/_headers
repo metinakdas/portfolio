@@ -1,0 +1,39 @@
+# HTTP headers for the deployed site. Netlify and Cloudflare Pages read this
+# file from the build output; other hosts need the same values in their config.
+#
+# Content-Security-Policy: everything comes from this site. Exceptions:
+# - 'wasm-unsafe-eval': the Rive runtime compiles its WebAssembly.
+# - style 'unsafe-inline': react-native-web writes its styles into <style> tags.
+# - img data:/blob: and worker blob:: Rive and Lottie decode images in memory.
+# - form-action mailto:: the contact form opens the visitor's mail app.
+# - connect-src script.google.com / script.googleusercontent.com: the booking
+#   backend is a Google Apps Script web app (it answers through a redirect).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# File names that carry a content hash never change: cache them for a year.
+/_expo/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fixed names: cached for a week, then checked again.
+/fonts/*
+  Cache-Control: public, max-age=604800
+/hero/*
+  Cache-Control: public, max-age=604800
+# loader.js starts the app (it adds the page's scripts): it must always match the current page.
+/loader/*
+  Cache-Control: no-cache
+# Must always match the Rive JavaScript in the current build, so it is revalidated on every visit.
+# The .riv files too: the code names their artboards, so an old file cached with new code would break.
+/animations/*
+  Cache-Control: no-cache
+/rive/*
+  Cache-Control: no-cache

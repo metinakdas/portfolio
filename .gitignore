@@ -18,6 +18,9 @@ expo-env.d.ts
 *.key
 *.mobileprovision
 
+# Copied from node_modules by scripts/copy-rive-wasm.mjs
+public/rive/rive.wasm
+
 # Metro
 .metro-health-check*
 
@@ -30,8 +33,9 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# env files (scripts/site-meta.mjs also reads .env and .env.production); the example stays in the repo
+.env*
+!.env.example
 
 # typescript
 *.tsbuildinfo
@@ -39,3 +43,26 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+public/hero/scene-poster.webp
+
+# Personal files and raw material in the project folder: never published
+/*.pdf
+/*.zip
+/*.htm
+/*.html
+/*.jpg
+/*.jpeg
+/*.png
+/*.svg
+/metin/
+/sahne-parcalari/
+/_private/
+
+# Unused artwork whose licence is unclear (kept locally, not published)
+assets/images/contact/*-bro.webp
+
+
+# OS and logs
+Thumbs.db
+desktop.ini
+*.log

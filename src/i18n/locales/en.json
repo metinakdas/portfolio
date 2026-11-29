@@ -1,150 +1,368 @@
 {
   "meta": {
-    "title": "Metin Akdaş — Software Developer",
-    "description": "Portfolio of Metin Akdaş, a software developer building web applications with .NET Core and Angular."
+    "title": "Metin Akdaş | Software Developer (.NET Core, Angular)",
+    "description": "Portfolio of Metin Akdaş, a computer engineer from Kocaeli building web applications with .NET Core and Angular at Seyir Mobil. Projects, experience, contact."
   },
   "nav": {
-    "about": "About",
+    "about": "About me",
     "experience": "Experience",
+    "projects": "Projects",
     "skills": "Skills",
-    "education": "Education",
+    "resume": "Certificates",
     "contact": "Contact",
+    "blog": "Blog",
     "menu": "Menu",
-    "language": "Language"
+    "language": "Language",
+    "home": "Home",
+    "soonNote": "soon!",
+    "bookCall": "Book a call",
+    "main": "Main menu"
+  },
+  "common": {
+    "soon": "SOON",
+    "loading": "Loading…",
+    "loadError": "The rest of the page couldn't be loaded. Please check your connection and try again.",
+    "reload": "Reload"
+  },
+  "social": {
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "email": "Email"
+  },
+  "stickers": {
+    "hello": "Hello, stranger!",
+    "promise": "No bugs, promise!",
+    "coffee": "Runs on coffee"
   },
   "hero": {
-    "titleLine1": "Hi, I'm Metin",
-    "titleLine2": "Software Developer",
-    "description": "Computer engineer from Kocaeli, Türkiye. I build web applications with .NET Core and Angular — clean, object-oriented and (almost) bug-free.",
+    "titleLine1": "<doodle1_doodle2_bearMobile>Software</doodle1_doodle2_bearMobile> <doodle3_bear_alienMobile>Developer</doodle3_bear_alienMobile>",
+    "titleLine2": "<frog_alien>Metin</frog_alien> Akdaş",
+    "description": "Computer engineer from Kocaeli, Türkiye. As a software developer at Seyir Mobil I build web apps with .NET Core and Angular — architecture first, then the code.",
     "primaryAction": "Contact me",
-    "secondaryAction": "View experience",
-    "sticker": "Hello world!"
+    "secondaryAction": "My blog",
+    "scrollDown": "Scroll down"
   },
   "about": {
-    "title": "Who am I? That's a great question...",
-    "introCard": "Welcome! I'm <hl>Metin Akdaş</hl>, a software developer with a Computer Engineering degree.",
-    "introSticker": "Hello, fellow developers!",
-    "valuesCard": "I don't promise golden mountains, but I <hl>honestly</hl> try to leave every codebase a little better than I found it.",
-    "valuesSticker": "Probably fewer bugs",
-    "secondTitle": "I Build Things. Web Things. Trust Me.",
-    "skillsCard": "I develop <hl>web applications</hl> with an object-oriented mindset — from the database all the way to the browser.",
-    "skillsSticker": "Code for everyone",
-    "facts": {
-      "location": {
-        "quote": "Writing code from Kocaeli, on the shore of the Marmara Sea.",
-        "label": "Kocaeli, Türkiye",
-        "tag": "Location"
-      },
-      "degree": {
-        "quote": "Four years, one degree, countless semicolons.",
-        "label": "Computer Engineering",
-        "tag": "B.Sc."
-      },
-      "community": {
-        "quote": "I spent a year volunteering alongside fellow developers.",
-        "label": "Google Developer Student Club",
-        "tag": "Volunteer"
-      },
-      "oop": {
-        "quote": "Everything is an object. Even this window.",
-        "label": "Object-Oriented Programming",
-        "tag": "Mindset"
-      },
-      "english": {
-        "quote": "I read the docs in English, and the stack traces too.",
-        "label": "English",
-        "tag": "Intermediate"
-      },
-      "security": {
-        "quote": "Three security trainings taught me how things break.",
-        "label": "Security Trainings",
-        "tag": "Curious"
-      }
+    "title": "<quote>About</quote> me: <circle>who</circle> I am, what I <eyes>do</eyes>",
+    "introCard": "Hi, I'm <hl>Metin</hl> — a computer engineer from Kocaeli, Türkiye, building software at Seyir Mobil.",
+    "valuesCard": "I write every line for whoever reads it six months later. Usually that's <hl>me</hl>, so I keep the code <hl>clean</hl>.",
+    "secondTitle": "<quote>How</quote> I <cool>work</cool> with <bombMobile_bomb>AI</bombMobile_bomb>",
+    "workCard": "I build <hl>AI agents</hl>, ground models in real data with RAG and work on <hl>language models</hl>."
+  },
+  "wall": {
+    "me": {
+      "title": "Metin Akdaş",
+      "role": "Software <hl>Developer</hl>",
+      "thought": "I design it first, then I code it."
+    },
+    "hometown": {
+      "title": "Kocaeli",
+      "role": "<hl>Home</hl> base",
+      "thought": "Plate code 41, zero patience for traffic."
+    },
+    "aiCoding": {
+      "title": "Coding with AI",
+      "role": "<hl>Pair</hl> programming",
+      "thought": "We write the code together; I review the tests."
+    },
+    "graduate": {
+      "title": "Computer Eng.",
+      "role": "Class of <hl>2025</hl>",
+      "thought": "Got the diploma, still debugging."
+    },
+    "agents": {
+      "title": "AI agents",
+      "role": "<hl>Autonomous</hl> workflows",
+      "thought": "I design the architecture; the agents carry it out."
+    },
+    "llm": {
+      "title": "Language models",
+      "role": "Building <hl>models</hl> with LLMs",
+      "thought": "I think in tokens now."
+    },
+    "rag": {
+      "title": "RAG",
+      "role": "AI that <hl>doesn’t</hl> make things up",
+      "thought": "No source, no answer."
+    },
+    "prompt": {
+      "title": "Prompt engineering",
+      "role": "Asking the <hl>right</hl> question",
+      "thought": "Changed one word, the output took off."
+    },
+    "review": {
+      "title": "Code review",
+      "role": "<hl>AI</hl> first, then me",
+      "thought": "AI does the first review; the final call is mine."
+    },
+    "sideProjects": {
+      "title": "Side projects",
+      "role": "<hl>Always</hl> on",
+      "thought": "Yes, I coded this site too."
     }
   },
   "experience": {
-    "title": "Curiosity to the max, bugs to the minimum",
-    "technologiesLabel": "Technologies",
+    "title": "<pencil>Experience</pencil> and <underline_hand_handMobile>education</underline_hand_handMobile>",
+    "cta": "See it on LinkedIn",
+    "present": "Present",
     "items": {
+      "seyirDeveloper": {
+        "title": "Software Developer",
+        "description": "Building and improving web apps with <hl>.NET Core</hl> and Angular in a hybrid team — from the database to the browser."
+      },
+      "seyirIntern": {
+        "title": "Long-Term Intern",
+        "description": "Worked through real work items of in-house projects with <hl>C#</hl>, .NET and Angular, and sharpened my OOP."
+      },
+      "seyirVolunteer": {
+        "title": "Volunteer Intern",
+        "description": "Built a to-do list app and a number guessing game with <hl>Angular</hl>, jQuery and Bootstrap."
+      },
+      "dscLeader": {
+        "title": "Organization Leader",
+        "description": "Led the Google Developer Student Club at Bülent Ecevit University together with its <hl>core team</hl>."
+      },
+      "yavuzlar": {
+        "title": "Team Member",
+        "description": "After completing the Siber Vatan training I joined Yavuzlar, the programme's <hl>web security</hl> team; knowing how an app gets broken taught me how to protect one."
+      },
       "medyaBaba": {
-        "company": "Medya Baba",
-        "role": "Software Development Intern",
-        "location": "İzmit, Kocaeli",
-        "description": "Built a currency calculator project: added live exchange rates to the website and integrated a currency converter tool."
+        "title": "Volunteer Intern",
+        "description": "Built a currency calculator with live <hl>exchange rates</hl> and a converter, using HTML, CSS and JavaScript."
       },
-      "seyirMobilSummer": {
-        "company": "Seyir Mobil",
-        "role": "Software Development Intern",
-        "location": "Derince, Kocaeli",
-        "description": "Developed a to-do list project and a number guessing game."
+      "siberVatan": {
+        "title": "Cyber Security Training",
+        "description": "Ten months of <hl>cyber security</hl> training in Türkiye's Siber Vatan programme, completed successfully."
       },
-      "seyirMobilLongTerm": {
-        "company": "Seyir Mobil",
-        "role": "Long-Term Software Development Intern",
-        "location": "Derince, Kocaeli",
-        "description": "Worked on the incoming work items of the company's in-house projects."
+      "university": {
+        "title": "Computer Engineering",
+        "description": "Where I laid the groundwork, from algorithms to databases, and learned to lead a <hl>GDSC</hl> community."
+      }
+    },
+    "now": "I'm here now!"
+  },
+  "projects": {
+    "title": "Hobby <underline_sparkle>projects</underline_sparkle>",
+    "description": "As a hobby, in my free time I build things that fix my own problems: an AI that plans routes, a fair team draw, radars that warn about price changes, and a game of battleship.",
+    "featured": "My favourite",
+    "live": "See it live",
+    "github": "GitHub",
+    "ask": "Ask me about it",
+    "status": {
+      "live": "Live",
+      "openSource": "Open source",
+      "wip": "In progress",
+      "private": "Personal project"
+    },
+    "items": {
+      "rotaDefteri": {
+        "title": "Rota Defteri",
+        "tagline": "An AI-powered social travel journal",
+        "description": "A travel network where you share routes and discover and like other people's. Its AI assistant (Ollama + <hl>RAG</hl>) gathers real landmarks, nature spots, restaurants and hotels from OpenStreetMap, Wikipedia and Wikidata, and builds the route only from them — no made-up coordinates.",
+        "points": {
+          "realtime": "Live likes, comments, follow notifications and an online counter with SignalR",
+          "security": "JWT auth, roles and a global filter that stops a banned user instantly",
+          "admin": "Admin panel with reports, moderation and statistics",
+          "map": "Leaflet map, signal-based state and a light/dark theme"
+        }
+      },
+      "evenside": {
+        "title": "Evenside",
+        "tagline": "Fair team draws for five-a-side football",
+        "description": "FIFA-style player cards, a <hl>fair draw</hl> that balances ratings and positions, and a walkout-style draw show. Match scores make every next draw a little more accurate; 4v4 to 11v11, in six languages."
+      },
+      "battleship": {
+        "title": "Amiral Battı",
+        "tagline": "Retro pixel battleship in the age of sail",
+        "description": "<hl>One codebase</hl> with Expo: web, iOS and Android. An AI opponent with three levels, pass-and-play, or online rooms with chat; six languages (Arabic right-to-left) and a day/night theme."
+      },
+      "tollRadar": {
+        "title": "Tariff Radar",
+        "tagline": "Early warning for bridge and motorway tolls",
+        "description": "Reads the highway authority's tariffs and official announcements every 30 minutes and warns before tolls change or crossings go <hl>free</hl> for holidays. Comes with a toll calculator on a map; the whole stack is free."
+      },
+      "flightRadar": {
+        "title": "Flight Ticket",
+        "tagline": "A cheap flight radar",
+        "description": "Scans flights from the airports I pick every 30 minutes and pings me on Telegram only when there's a <hl>genuinely good</hl> deal. Serverless: the engine runs on GitHub Actions, the data lives in Cloudflare D1."
       }
     }
   },
   "skills": {
-    "title": "My Bug Busters",
-    "description": "I code with <hl>.NET Core</hl>, <hl>Angular</hl> and <hl>MSSQL</hl> to make things not just work, but fly. From design to launch, (almost) bug-free.",
-    "certificatesTitle": "Certified curiosity",
-    "certificateTag": "Certificate",
-    "certificates": {
-      "penetrationTesting": "Penetration Testing Training",
-      "webSecurity": "Web Security Training",
-      "whiteHat": "White Hat Hacker Training"
-    }
+    "title": "My <slash>Skills</slash>",
+    "description": "From the database to the browser: a solid back end with <hl>.NET Core and C#</hl>, a smooth front end with <hl>Angular</hl>. Click the pins to read my notes on code.",
+    "descriptionMobile": "From the database to the browser: a solid back end with <hl>.NET Core and C#</hl>, a smooth front end with <hl>Angular</hl>.",
+    "author": "Metin Akdaş",
+    "time": "12m",
+    "close": "Close",
+    "quotes": {
+      "readLater": "Writing code is easy; the hard part is reading it six months later.",
+      "teaWalk": "The best debugger: a cup of tea and a short walk.",
+      "order": "Make it work, then make it pretty, then make it fast.",
+      "commitFix": "If the commit message just says \"fix\", something is still broken.",
+      "tests": "Code without tests is just an optimistic guess.",
+      "explain": "If you can explain the problem to someone, you've already solved half of it."
+    },
+    "stackTitle": "What I use every day",
+    "stackDescription": "In the age of AI, moving to new technologies has never been faster — and I learn fast and keep up. These are my tools today; if something new shows up tomorrow, I'm ready for it too.",
+    "groups": {
+      "frontend": "Frontend",
+      "maps": "Maps & 3D",
+      "backend": "Backend",
+      "database": "Database",
+      "mobile": "Mobile",
+      "tools": "Tooling & AI"
+    },
+    "pinLabel": "Open note: {{preview}}"
   },
-  "education": {
-    "title": "Where I learned the ropes",
-    "detailsLabel": "Details",
-    "items": {
-      "university": {
-        "title": "Bachelor's",
-        "subtitle": "Zonguldak Bülent Ecevit University",
-        "details": ["Faculty of Engineering", "Computer Engineering", "Bachelor's degree", "Zonguldak, Türkiye"]
+  "resume": {
+    "title": "Achievements <underline_sparkle>unlocked</underline_sparkle>",
+    "description": "Every course levels me up. I started with security and moved on to software and AI; on the language side my English is intermediate and growing.",
+    "unlocked": "UNLOCKED",
+    "categories": {
+      "all": "All",
+      "security": "Cyber security",
+      "software": "Software",
+      "ai": "AI",
+      "business": "Entrepreneurship"
+    },
+    "achievements": {
+      "siberVatan": {
+        "name": "Siber Vatan Training",
+        "meta": "Oct 2021 – Aug 2022"
       },
-      "highSchool": {
-        "title": "High School",
-        "subtitle": "İzmit Mimar Sinan Anatolian High School",
-        "details": ["Anatolian high school", "High school diploma", "İzmit, Kocaeli"]
+      "webSecurity": {
+        "name": "Web Security Training",
+        "meta": "Cyrops · Feb 2022"
       },
-      "volunteer": {
-        "title": "Community",
-        "subtitle": "Google Developer Student Club",
-        "details": ["Volunteer work", "Student developer community", "One academic year"]
+      "pentest": {
+        "name": "Penetration Testing Training",
+        "meta": "BgTek Cyber Security · Mar 2022"
+      },
+      "whiteHat": {
+        "name": "White-Hat Hacker Training",
+        "meta": "Cyrops · Nov 2022"
+      },
+      "csharp": {
+        "name": "C# Programming",
+        "meta": "BTK Academy · 2024"
+      },
+      "html5": {
+        "name": "Web Development with HTML5",
+        "meta": "BTK Academy · 2024"
+      },
+      "ai": {
+        "name": "First Steps in AI",
+        "meta": "2024"
+      },
+      "entrepreneurship": {
+        "name": "Entrepreneurship",
+        "meta": "KOSGEB · 2024"
       }
+    },
+    "language": {
+      "label": "LANGUAGE SKILL",
+      "english": "English",
+      "turkish": "Turkish",
+      "native": "Native",
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "next": {
+      "title": "Next achievement",
+      "note": "waiting to be unlocked"
     }
   },
   "contact": {
-    "title": "Hey buddy! Let's work together",
-    "subtitle": "Got a project, a role or just a question? Drop me a line.",
-    "nameLabel": "Your name",
-    "namePlaceholder": "Name",
-    "emailLabel": "Enter your email",
-    "emailPlaceholder": "you@example.com",
-    "messageLabel": "Anything I should know about",
-    "messagePlaceholder": "Message",
-    "submit": "Send message",
-    "mailSubject": "Portfolio contact from {{name}}",
-    "sticker": "I'm here!",
-    "errors": {
-      "nameRequired": "Please enter your name.",
-      "emailInvalid": "Please enter a valid email address.",
-      "messageRequired": "Please write a message."
+    "title": "Just say <hand>hello,</hand> <underline>I'll reply</underline>",
+    "titleStart": "Just say hello,",
+    "titleEnd": "<underline>I'll reply</underline>",
+    "findMe": "FIND\nME\nHERE",
+    "benchName": "METİN",
+    "copyright": "© {{year}} Metin Akdaş. All rights reserved.",
+    "email": {
+      "orWrite": "or write directly:",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFailed": "Couldn't copy"
     },
-    "social": {
-      "linkedin": "LinkedIn",
-      "email": "Email"
+    "mail": {
+      "subject": "Portfolio message from {{name}}",
+      "from": "From:",
+      "profile": "LinkedIn / Web:"
+    },
+    "form": {
+      "topic": "What's it about?",
+      "topicPlaceholder": "Pick one: project question, feedback...",
+      "topicOptions": {
+        "meeting": "Meeting request",
+        "project": "Question about my projects",
+        "feedback": "Feedback",
+        "tech": "Tech chat",
+        "hello": "Just saying hi"
+      },
+      "name": "Your name",
+      "namePlaceholder": "Full name",
+      "email": "Your email address",
+      "emailPlaceholder": "name@example.com",
+      "profile": "LinkedIn or your website (optional)",
+      "profilePlaceholder": "linkedin.com/in/...",
+      "comments": "Your message",
+      "commentsPlaceholder": "Hi Metin, ...",
+      "submit": "Send to Metin",
+      "errors": {
+        "required": "Required fields missing",
+        "email": "Invalid email format",
+        "comments": "At least 40 characters"
+      }
     }
   },
-  "footer": {
-    "rights": "© {{year}} Metin Akdaş. All rights reserved."
+  "booking": {
+    "heading": "<hand>Let's talk,</hand> <underline>book a call</underline>",
+    "intro": "A {{minutes}}-minute Google Meet call. Pick a day that suits you.",
+    "timeZoneTurkey": "Times are in Turkey time (GMT+3).",
+    "timeZoneSame": "Time zone: {{timeZone}} (same clock as Turkey).",
+    "timeZoneBehind": "Times are in your time ({{timeZone}}), {{hours}} h behind Turkey.",
+    "timeZoneAhead": "Times are in your time ({{timeZone}}), {{hours}} h ahead of Turkey.",
+    "ownerTime": "TR {{time}}",
+    "ownerTimeSpoken": "{{time}} in Turkey",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "loading": "Loading free times...",
+    "empty": "No free times in the coming days. Feel free to write to me through the contact form.",
+    "retry": "Try again",
+    "summary": "{{minutes}} min · Google Meet",
+    "notes": "What would you like to talk about? (optional)",
+    "notesPlaceholder": "A short agenda...",
+    "back": "Back",
+    "confirm": "Confirm the call",
+    "submitting": "Booking...",
+    "doneTitle": "Call booked!",
+    "doneText": "A calendar invite is on its way to {{email}}. Talk to you on {{date}} at {{time}}.",
+    "openMeet": "Open the Meet link",
+    "errors": {
+      "load": "Could not load the free times.",
+      "slot_taken": "That time was just taken. Please pick another one.",
+      "rate_limited": "You booked a call a moment ago. E-mail me if you need to change it.",
+      "daily_full": "Today's calls are all booked. Try again tomorrow, or send me an email.",
+      "invalid": "Something is off with the details. Please check and try again.",
+      "server": "Something went wrong. Try again in a bit or e-mail me.",
+      "network": "Could not connect. Check your internet and try again.",
+      "notesLength": "At most 1000 characters"
+    },
+    "helloPrompt": "No time that suits you?",
+    "helloButton": "Write a message",
+    "done": "Done"
+  },
+  "popup": {
+    "close": "Close",
+    "dismiss": "Got it",
+    "soon": "My blog is on the way! Coming soon.",
+    "thanks": "Almost there! Your mail app has the message ready — just hit send."
   },
   "notFound": {
-    "title": "Page not found",
+    "title": "This page doesn't exist.",
     "action": "Back to home"
   }
 }

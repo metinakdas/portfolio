@@ -1,217 +1,158 @@
-import * as Linking from 'expo-linking';
-import { useState } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { Image } from 'expo-image';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { ContactScene } from '@/components/illustrations/ContactScene';
+import { images } from '@/assets/images';
+import { RiveAnimation } from '@/components/animations/RiveAnimation';
 import { AppText } from '@/components/ui/AppText';
-import { PillButton } from '@/components/ui/PillButton';
+import { Decor, GroupDecor } from '@/components/ui/Decor';
 import { Section } from '@/components/ui/Section';
-import { ShadowCard } from '@/components/ui/ShadowCard';
-import { Sticker } from '@/components/ui/Sticker';
-import { CONTACT_EMAIL } from '@/constants/links';
-import { colors, fonts, radius, spacing } from '@/constants/theme';
-import { SocialButton } from '@/features/navigation/SocialButton';
+import { LoadGroup, LoadGroupReveal, Skeleton } from '@/components/ui/Skeleton';
+import { RIVE } from '@/constants/animations';
+import { colors, fonts } from '@/constants/theme';
+import { IS_BOOKING_ENABLED } from '@/features/booking/config';
+import { ContactBooking, ContactBookingHeading } from '@/features/contact/ContactBooking';
+import { ContactForm } from '@/features/contact/ContactForm';
+import { ContactHeading } from '@/features/contact/ContactHeading';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
+import { placeAt, UNSELECTABLE } from '@/utils/layout';
 
-type FieldName = 'name' | 'email' | 'message';
-type FormValues = Record<FieldName, string>;
-type FormErrorKey = 'contact.errors.nameRequired' | 'contact.errors.emailInvalid' | 'contact.errors.messageRequired';
-type FormErrors = Partial<Record<FieldName, FormErrorKey>>;
+import { BenchScene } from '../components/BenchScene';
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const INITIAL_VALUES: FormValues = { name: '', email: '', message: '' };
+/** Extra height (rem) the mobile contact box needs for the booking flow. */
+const MOBILE_BOOKING_SPACE = 2.2;
 
-const validate = (values: FormValues): FormErrors => {
-  const errors: FormErrors = {};
-  if (!values.name.trim()) {
-    errors.name = 'contact.errors.nameRequired';
-  }
-  if (!EMAIL_PATTERN.test(values.email.trim())) {
-    errors.email = 'contact.errors.emailInvalid';
-  }
-  if (!values.message.trim()) {
-    errors.message = 'contact.errors.messageRequired';
-  }
-  return errors;
-};
+/** "Find me here" note: hand-drawn braces and arrow, with the words written in code. */
+function FindMeNote({ x, y, w, h, fontSize }: { x: number; y: number; w: number; h: number; fontSize: number }) {
+  const { t } = useTranslation();
+  const { rem } = useBreakpoint();
 
-interface FormFieldProps extends TextInputProps {
-  label: string;
-  error?: string;
-}
-
-function FormField({ label, error, style, ...inputProps }: FormFieldProps) {
   return (
-    <View style={styles.field}>
-      <AppText style={styles.fieldLabel}>{label}</AppText>
-      <TextInput
-        accessibilityLabel={label}
-        placeholderTextColor={colors.muted}
-        style={[styles.input, error ? styles.inputInvalid : undefined, style]}
-        {...inputProps}
-      />
-      {error ? <AppText style={styles.fieldError}>{error}</AppText> : null}
+    <View style={[placeAt(rem, { x, y, w, h }), { pointerEvents: 'none' }, UNSELECTABLE]}>
+      <Image accessibilityLabel="" source={images.contact.findMeDoodle} contentFit="contain" style={{ width: '100%', height: '100%' }} />
+      <View
+        style={{
+          position: 'absolute',
+          left: '16%',
+          top: '9%',
+          width: '58%',
+          height: '58%',
+          alignItems: 'center',
+          justifyContent: 'center',
+          transform: [{ rotate: '-13deg' }],
+        }}
+      >
+        <AppText
+          style={{ fontFamily: fonts.hand, fontSize: fontSize * rem, lineHeight: fontSize * 0.92 * rem, color: colors.black, textAlign: 'center' }}
+        >
+          {t('contact.findMe')}
+        </AppText>
+      </View>
     </View>
   );
 }
 
+/** Booking (or, without a booking backend, the contact form), the bench scene (name letters and the people linking to LinkedIn, GitHub, email) and the footer. */
 export function ContactSection() {
   const { t } = useTranslation();
-  const { isDesktop, isMobile } = useBreakpoint();
-  const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
-  const [errors, setErrors] = useState<FormErrors>({});
+  const { rem, isMobile } = useBreakpoint();
 
-  const handleChange = (field: FieldName) => (value: string) => {
-    setValues((current) => ({ ...current, [field]: value }));
-    setErrors((current) => ({ ...current, [field]: undefined }));
-  };
+  if (isMobile) {
+    // The booking flow is taller than the message form: the frame grows and the scene below moves down.
+    const shift = IS_BOOKING_ENABLED ? MOBILE_BOOKING_SPACE : 0;
+    return (
+      <Section id="contact" height={66.81 + shift}>
+        {/* The frame, the pillar, the bench and its people arrive as one scene, never piece by piece. */}
+        <LoadGroup>
+          <LoadGroupReveal
+            placeholder={
+              <>
+                <Skeleton style={placeAt(rem, { x: -11.19, y: 0, w: 22.38, h: 44.38 + shift })} radius={1.5} />
+                <Skeleton style={placeAt(rem, { x: -11.19, y: 46.5 + shift, w: 22.38, h: 16.5 })} radius={1.5} />
+              </>
+            }
+          >
+        <RiveAnimation {...RIVE.dove3} style={placeAt(rem, { x: -28.65, y: 45.31 + shift, w: 38, h: 19.29 })} />
+        <GroupDecor source={images.contact.socialMobile} x={-11.19} y={0} w={22.38} h={44.38 + shift} contentFit="fill" />
+        <Decor source={images.decor.bricksSmall} x={-13.2} y={0} w={2.13} h={1.52} />
+        <Decor source={images.decor.dotMark} x={6.08} y={4.76} w={0.63} h={1.18} />
+        <Decor source={images.decor.bricksSmall} x={10.62} y={40.31 + shift} w={2.13} h={1.52} />
+        <Decor source={images.decor.bricksLarge} x={-11.41} y={43.56 + shift} w={4.69} h={3.68} />
 
-  const handleSubmit = () => {
-    const nextErrors = validate(values);
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
-      return;
-    }
+        <View style={placeAt(rem, { x: -8.47, y: 3, w: 16.94 })}>
+          {IS_BOOKING_ENABLED ? <ContactBookingHeading /> : <ContactHeading />}
+        </View>
+        {IS_BOOKING_ENABLED ? (
+          <View style={[placeAt(rem, { x: -9.39, y: 7.49, w: 18.78, h: 34.9 + shift }), { zIndex: 4 }]}>
+            <ContactBooking />
+          </View>
+        ) : (
+          <View style={[placeAt(rem, { x: -9.39, y: 7.49, w: 18.78 }), { zIndex: 4 }]}>
+            <ContactForm />
+          </View>
+        )}
 
-    // No backend yet: hand the message over to the visitor's own mail client.
-    const subject = encodeURIComponent(t('contact.mailSubject', { name: values.name.trim() }));
-    const body = encodeURIComponent(`${values.message.trim()}\n\n${values.name.trim()}\n${values.email.trim()}`);
-    void Linking.openURL(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`);
-  };
+        <GroupDecor source={images.contact.pillarMobile} x={-10.96} y={47.31 + shift} w={9.94} h={12.5} />
+        <FindMeNote x={1.09} y={45.56 + shift} w={7.19} h={5.86} fontSize={0.95} />
+        {/* The scene reaches past the bench on both sides (front letters, the standing person): the bench moves left. */}
+        <BenchScene x={-2} y={55.13 + shift} w={9.75} />
+        <View style={placeAt(rem, { x: -11.19, y: 64.66 + shift, w: 22.38 })}>
+          <AppText variant="caption">{t('contact.copyright', { year: new Date().getUTCFullYear() })}</AppText>
+        </View>
+          </LoadGroupReveal>
+        </LoadGroup>
+      </Section>
+    );
+  }
 
   return (
-    <Section id="contact">
-      <View style={[styles.layout, !isDesktop && styles.layoutStacked]}>
-        <ShadowCard shadowColor={colors.lime} style={[styles.formCard, !isDesktop && styles.fullWidth]}>
-          <AppText variant="h3" accessibilityRole="header" style={isMobile && styles.titleMobile}>
-            {t('contact.title')}
-          </AppText>
-          <AppText style={styles.subtitle}>{t('contact.subtitle')}</AppText>
+    <Section id="contact" height={77.5}>
+      {/* The building, the form's frame, the doors, the bench and its people arrive as one scene, never piece by piece. */}
+      <LoadGroup>
+        <LoadGroupReveal
+          placeholder={
+            <>
+              <Skeleton style={placeAt(rem, { x: -30.05, y: 13, w: 26, h: 46.42 })} radius={1.5} />
+              <Skeleton style={placeAt(rem, { x: -1.5, y: 13, w: 46, h: 46.42 })} radius={1.5} />
+            </>
+          }
+        >
+      <GroupDecor source={images.contact.building} x={-44.29} y={0} w={90} h={67.64} />
+      <Decor source={images.decor.linesLeft} x={-52.49} y={6.13} w={11.44} h={2.37} />
+      <Decor source={images.decor.bricksA} x={-31.44} y={3.87} w={7.88} h={5.63} />
+      <Decor source={images.decor.linesB} x={-5.1} y={18.6} w={18.38} h={7.56} />
+      <Decor source={images.decor.bricksB} x={30.48} y={6.97} w={10.31} h={5.62} />
+      <Decor source={images.decor.bricksB} x={-50.99} y={26.35} w={10.31} h={5.62} />
 
-          <FormField
-            label={t('contact.nameLabel')}
-            placeholder={t('contact.namePlaceholder')}
-            value={values.name}
-            onChangeText={handleChange('name')}
-            error={errors.name && t(errors.name)}
-            autoComplete="name"
-          />
-          <FormField
-            label={t('contact.emailLabel')}
-            placeholder={t('contact.emailPlaceholder')}
-            value={values.email}
-            onChangeText={handleChange('email')}
-            error={errors.email && t(errors.email)}
-            autoComplete="email"
-            autoCapitalize="none"
-            keyboardType="email-address"
-            inputMode="email"
-          />
-          <FormField
-            label={t('contact.messageLabel')}
-            placeholder={t('contact.messagePlaceholder')}
-            value={values.message}
-            onChangeText={handleChange('message')}
-            error={errors.message && t(errors.message)}
-            multiline
-            numberOfLines={5}
-            style={styles.messageInput}
-          />
+      {/* Pigeons perched on the resume window's ledge */}
+      <RiveAnimation {...RIVE.dove3} style={placeAt(rem, { x: -70.9, y: -2.32, w: 80, h: 40.54 })} />
+      <RiveAnimation {...RIVE.dove2} style={placeAt(rem, { x: -28.23, y: -2.47, w: 80, h: 40.54 })} />
+      <RiveAnimation {...RIVE.dove1} style={placeAt(rem, { x: -4.09, y: -1.08, w: 80, h: 40.54 })} />
 
-          <PillButton label={t('contact.submit')} variant="solid" onPress={handleSubmit} style={styles.submit} />
-        </ShadowCard>
-
-        <View style={[styles.sceneColumn, !isDesktop && styles.fullWidth]}>
-          <Sticker label={t('contact.sticker')} rotation={-8} variant="accent" style={styles.sticker} />
-          <ContactScene />
-          <View style={styles.social}>
-            <SocialButton id="linkedin" label={t('contact.social.linkedin')} size={56} />
-            <SocialButton id="email" label={t('contact.social.email')} size={56} />
-          </View>
-        </View>
+      <GroupDecor source={images.contact.formFrame} x={-30.05} y={13} w={26} h={46.42} contentFit="fill" />
+      <View style={placeAt(rem, { x: -27.3, y: 15.94, w: 20.69 })}>
+        {IS_BOOKING_ENABLED ? <ContactBookingHeading /> : <ContactHeading />}
       </View>
+      {IS_BOOKING_ENABLED ? (
+        <View style={[placeAt(rem, { x: -27.3, y: 21.76, w: 20.69, h: 35 }), { zIndex: 4 }]}>
+          <ContactBooking />
+        </View>
+      ) : (
+        <View style={[placeAt(rem, { x: -27.3, y: 21.76, w: 20.69 }), { zIndex: 4 }]}>
+          <ContactForm />
+        </View>
+      )}
+
+      <GroupDecor source={images.contact.doors} x={-3.64} y={33.28} w={19.94} h={25} />
+      <FindMeNote x={12.48} y={12.4} w={34.13} h={27.82} fontSize={4.4} />
+      {/* Sized so that the whole scene (the M in front on the left, the N and the standing person on the right) stays inside the 90rem design width. */}
+      <BenchScene x={12.5} y={52.06} w={22.5} />
+
+      <View style={placeAt(rem, { x: -31.59, y: 63.53, w: 28.25 })}>
+        <AppText variant="caption">{t('contact.copyright', { year: new Date().getUTCFullYear() })}</AppText>
+      </View>
+        </LoadGroupReveal>
+      </LoadGroup>
     </Section>
   );
 }
-
-const styles = StyleSheet.create({
-  layout: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xxl,
-  },
-  layoutStacked: {
-    flexDirection: 'column',
-    gap: spacing.xl,
-  },
-  fullWidth: {
-    width: '100%',
-    maxWidth: '100%',
-    flex: 0,
-  },
-  formCard: {
-    flex: 1,
-    maxWidth: 520,
-  },
-  titleMobile: {
-    fontSize: 24,
-    lineHeight: 30,
-  },
-  subtitle: {
-    marginTop: spacing.sm,
-    marginBottom: spacing.sm,
-    fontSize: 15,
-    lineHeight: 21,
-  },
-  field: {
-    marginTop: spacing.md,
-  },
-  fieldLabel: {
-    marginBottom: 6,
-    fontFamily: fonts.semiBold,
-    fontSize: 14,
-    lineHeight: 18,
-  },
-  input: {
-    paddingVertical: 12,
-    paddingHorizontal: spacing.md,
-    borderWidth: 1.5,
-    borderColor: colors.ink,
-    borderRadius: radius.md,
-    backgroundColor: colors.paper,
-    fontFamily: fonts.medium,
-    fontSize: 15,
-    color: colors.text,
-  },
-  inputInvalid: {
-    borderColor: colors.error,
-  },
-  messageInput: {
-    minHeight: 120,
-    textAlignVertical: 'top',
-  },
-  fieldError: {
-    marginTop: 4,
-    fontFamily: fonts.medium,
-    fontSize: 13,
-    lineHeight: 17,
-    color: colors.error,
-  },
-  submit: {
-    marginTop: spacing.lg,
-  },
-  sceneColumn: {
-    flex: 1,
-    alignItems: 'center',
-  },
-  sticker: {
-    alignSelf: 'center',
-    marginBottom: spacing.md,
-  },
-  social: {
-    flexDirection: 'row',
-    gap: spacing.md,
-    marginTop: spacing.lg,
-  },
-});

@@ -1,51 +1,36 @@
 import type { PropsWithChildren } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
 
 import type { SectionId } from '@/constants/sections';
-import { layout, spacing } from '@/constants/theme';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { useScroll } from '@/providers/ScrollProvider';
 
-export interface SectionProps extends PropsWithChildren {
-  /** When set, the section becomes a scroll target for the navigation. */
+export interface SectionProps {
+  /** Registers the section as a navbar scroll target. */
   id?: SectionId;
+  /** Height in rem. Children are laid out absolutely inside it. */
+  height?: number;
   style?: StyleProp<ViewStyle>;
-  contentStyle?: StyleProp<ViewStyle>;
+  /**
+   * `box-none` lets the pointer through the section's empty areas to layers
+   * underneath while its children stay interactive. A prop, not a style:
+   * react-native-web ignores `box-none` in styles.
+   */
+  pointerEvents?: 'auto' | 'box-none';
 }
 
-/**
- * Full-width page section with a centered, max-width content column.
- */
-export function Section({ id, style, contentStyle, children }: SectionProps) {
+/** Full-width page section; decorations are positioned in rem from its top. */
+export function Section({ id, height, style, pointerEvents, children }: PropsWithChildren<SectionProps>) {
+  const { rem } = useBreakpoint();
   const { registerSection } = useScroll();
-  const { isMobile } = useBreakpoint();
 
   return (
     <View
       ref={id ? (node) => registerSection(id, node) : undefined}
-      collapsable={false}
-      style={[styles.section, isMobile && styles.sectionMobile, style]}
+      pointerEvents={pointerEvents}
+      style={[{ width: '100%', position: 'relative' }, height !== undefined && { height: height * rem }, style]}
     >
-      <View style={[styles.content, isMobile && styles.contentMobile, contentStyle]}>{children}</View>
+      {children}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  section: {
-    width: '100%',
-    alignItems: 'center',
-    paddingVertical: spacing.xxl,
-  },
-  sectionMobile: {
-    paddingVertical: spacing.xl,
-  },
-  content: {
-    width: '100%',
-    maxWidth: layout.maxContentWidth,
-    paddingHorizontal: spacing.lg,
-  },
-  contentMobile: {
-    paddingHorizontal: spacing.md,
-  },
-});
