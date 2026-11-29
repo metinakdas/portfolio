@@ -1,6 +1,6 @@
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/metinakdas/';
 export const GITHUB_URL = 'https://github.com/metinakdas';
-export const CONTACT_EMAIL = 'metinakdas41@gmail.com';
+export const CONTACT_EMAIL = 'mail@metinakdas.com';
 export const EMAIL_URL = `mailto:${CONTACT_EMAIL}`;
 
 /** Sections of the LinkedIn profile that the "see more" links open. */
