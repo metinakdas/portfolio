@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Metin Akdaş | Software Developer (.NET Core, Angular)",
-    "description": "Portfolio of Metin Akdaş, a computer engineer from Kocaeli building web applications with .NET Core and Angular at Seyir Mobil. Projects, experience, contact."
+    "title": "Metin Akdaş | Software Developer",
+    "description": "Metin Akdaş's personal site. I work as a software developer at Seyir Mobil; here you'll find my projects, experience and how to reach me."
   },
   "nav": {
     "about": "About me",
@@ -37,7 +37,7 @@
   "hero": {
     "titleLine1": "<doodle1_doodle2_bearMobile>Software</doodle1_doodle2_bearMobile> <doodle3_bear_alienMobile>Developer</doodle3_bear_alienMobile>",
     "titleLine2": "<frog_alien>Metin</frog_alien> Akdaş",
-    "description": "Computer engineer from Kocaeli, Türkiye. As a software developer at Seyir Mobil I build web apps with .NET Core and Angular — architecture first, then the code.",
+    "description": "I'm a computer engineer, working as a software developer at Seyir Mobil, mostly on web applications.",
     "primaryAction": "Contact me",
     "secondaryAction": "My blog",
     "scrollDown": "Scroll down"

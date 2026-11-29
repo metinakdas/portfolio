@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Metin Akdaş | Yazılım Geliştiricisi (.NET Core, Angular)",
-    "description": "Metin Akdaş'ın portföyü: Seyir Mobil'de .NET Core ve Angular ile web uygulamaları geliştiren Kocaelili bilgisayar mühendisi. Projeler, deneyim ve iletişim."
+    "title": "Metin Akdaş | Yazılım Geliştiricisi",
+    "description": "Metin Akdaş'ın kişisel sitesi. Seyir Mobil'de yazılım geliştirici olarak çalışıyorum; projelerim, deneyimlerim ve iletişim bilgilerim burada."
   },
   "nav": {
     "about": "Hakkımda",
@@ -37,7 +37,7 @@
   "hero": {
     "titleLine1": "<doodle1_doodle2_bearMobile>Yazılım</doodle1_doodle2_bearMobile> <doodle3_bear_alienMobile>Geliştiricisi</doodle3_bear_alienMobile>",
     "titleLine2": "<frog_alien>Metin</frog_alien> Akdaş",
-    "description": "Kocaeli'den bir bilgisayar mühendisi. Seyir Mobil'de yazılım geliştirici olarak .NET Core ve Angular ile web uygulamaları geliştiriyorum; önce mimariyi kuruyor, sonra kodu yazıyorum.",
+    "description": "Bilgisayar mühendisiyim. Seyir Mobil'de yazılım geliştirici olarak web uygulamaları üzerinde çalışıyorum.",
     "primaryAction": "Bana ulaş",
     "secondaryAction": "Blogum",
     "scrollDown": "Aşağı kaydır"

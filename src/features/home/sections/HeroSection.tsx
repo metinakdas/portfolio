@@ -58,9 +58,9 @@ const SCENE_RATIO = 1800 / 823;
 /**
  * Phones: the scene is a little wider than the screen (zoom), so the characters are not too
  * small; only the far edges (a raised hand, the railing's ends) are cut off. Below the buttons
- * (they end at about 24.65rem in both languages), at most maxWidth rem wide.
+ * (they end at about 23.45rem in both languages), at most maxWidth rem wide.
  */
-const PHONE_SCENE = { top: 25, zoom: 1.5, maxWidth: 40, bottomGap: 1.5 } as const;
+const PHONE_SCENE = { top: 23.8, zoom: 1.5, maxWidth: 40, bottomGap: 1.5 } as const;
 
 const LAYOUT = {
   height: [85.27, 56],
