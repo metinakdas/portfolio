@@ -26,7 +26,6 @@
     },
     "plugins": [
       "expo-font",
-      "expo-localization",
       "expo-image",
       "expo-video"
     ]

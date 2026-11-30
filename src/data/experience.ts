@@ -96,7 +96,7 @@ export const EXPERIENCE: Record<ExperienceId, ExperienceEntry> = {
   medyaBaba: {
     id: 'medyaBaba',
     company: 'Medya BaBa',
-    period: { start: '2022-06-01T00:00:00Z', end: '2022-08-01T00:00:00Z' },
+    period: { start: '2022-06-01T00:00:00Z', end: '2022-09-01T00:00:00Z' },
     action: seeOnLinkedIn,
     accent: colors.yellow,
     image: { desktop: images.experience.frog, mobile: images.experience.trioMobile },
