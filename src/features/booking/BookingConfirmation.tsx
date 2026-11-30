@@ -7,6 +7,8 @@ import { PillButton } from '@/components/ui/PillButton';
 import { colors } from '@/constants/theme';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 
+import { CopyLinkButton } from './CopyLinkButton';
+import { toMeetUrl } from './savedBooking';
 import { formatLongDay, toDayKey } from './time';
 import type { Booking } from './types';
 import { useBookingTimeText } from './useBookingTimeText';
@@ -23,8 +25,7 @@ export function BookingConfirmation({ booking, email, timeZone, onClose }: Booki
   const { t, i18n } = useTranslation();
   const { rem } = useBreakpoint();
   const { slotTimeWithOwner } = useBookingTimeText(timeZone);
-  // Only a Google Meet address becomes a link, whatever the backend answers.
-  const meetUrl = booking.meetUrl && /^https:\/\/meet\.google\.com\//.test(booking.meetUrl) ? booking.meetUrl : null;
+  const meetUrl = toMeetUrl(booking.meetUrl);
 
   return (
     <View style={{ alignItems: 'center', gap: 1.2 * rem, paddingVertical: rem }}>
@@ -44,6 +45,7 @@ export function BookingConfirmation({ booking, email, timeZone, onClose }: Booki
       </AppText>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 0.75 * rem, marginTop: 0.5 * rem }}>
         {meetUrl && <PillButton label={t('booking.openMeet')} variant="prime" href={meetUrl} />}
+        {meetUrl && <CopyLinkButton url={meetUrl} />}
         <PillButton label={t('booking.done')} variant={meetUrl ? 'light' : 'dark'} onPress={onClose} />
       </View>
     </View>

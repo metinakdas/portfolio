@@ -24,4 +24,13 @@ export const storage = {
       // Storage can be unavailable (private mode, blocked site data).
     }
   },
+  removeItem(key: string): void {
+    try {
+      if (hasWebStorage()) {
+        localStorage.removeItem(key);
+      }
+    } catch {
+      // Same as above: nothing to clean up when storage is unavailable.
+    }
+  },
 };

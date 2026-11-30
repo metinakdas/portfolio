@@ -13,8 +13,10 @@ import { BookingCalendar } from './BookingCalendar';
 import { BookingConfirmation } from './BookingConfirmation';
 import { BookingDetailsStep } from './BookingDetailsStep';
 import { BookingNotice } from './BookingNotice';
+import { forgetBooking, loadUpcomingBooking, saveBooking, type SavedBooking } from './savedBooking';
 import { formatLongDay, getVisitorTimeZone, groupSlotsByDay, toDayKey, toMonthKey } from './time';
 import { TimeSlotList } from './TimeSlotList';
+import { UpcomingBookingCard } from './UpcomingBookingCard';
 import type { Booking, DayKey, IsoDateTime, MonthKey } from './types';
 import { useAvailability } from './useAvailability';
 import { useBookingTimeText } from './useBookingTimeText';
@@ -73,6 +75,8 @@ export function BookingFlow() {
   const [step, setStep] = useState<Step>({ name: 'day' });
   const [chosenMonth, setChosenMonth] = useState<MonthKey | null>(null);
   const [hasLostSlot, setHasLostSlot] = useState(false);
+  // Read once on mount: a call booked earlier from this browser that has not ended yet.
+  const [upcoming, setUpcoming] = useState<SavedBooking | null>(() => loadUpcomingBooking());
 
   const availability = state.status === 'ready' ? state.availability : null;
   const slotsByDay = useMemo(() => groupSlotsByDay(availability?.slots ?? [], timeZone), [availability, timeZone]);
@@ -98,6 +102,7 @@ export function BookingFlow() {
         email={step.email}
         timeZone={timeZone}
         onClose={() => {
+          setUpcoming(loadUpcomingBooking());
           setStep({ name: 'day' });
           reload();
         }}
@@ -112,7 +117,10 @@ export function BookingFlow() {
         slotMinutes={availability.slotMinutes}
         timeZone={timeZone}
         onBack={() => setStep({ name: 'time', day: toDayKey(step.slot, timeZone) })}
-        onBooked={(booking, email) => setStep({ name: 'done', booking, email })}
+        onBooked={(booking, email) => {
+          saveBooking(booking);
+          setStep({ name: 'done', booking, email });
+        }}
         onSlotLost={() => {
           setHasLostSlot(true);
           setStep({ name: 'day' });
@@ -169,7 +177,18 @@ export function BookingFlow() {
 
   return (
     <View style={{ gap: 0.9 * rem }}>
-      <AppText variant="bodyMedium">{t('booking.intro', { minutes: availability?.slotMinutes ?? 30 })}</AppText>
+      {upcoming && (
+        <UpcomingBookingCard
+          booking={upcoming}
+          timeZone={timeZone}
+          onHide={() => {
+            forgetBooking();
+            setUpcoming(null);
+          }}
+        />
+      )}
+      {/* The card takes the intro's place: the contact box has a fixed height on desktop. */}
+      {!upcoming && <AppText variant="bodyMedium">{t('booking.intro', { minutes: availability?.slotMinutes ?? 30 })}</AppText>}
       {hasLostSlot && <BookingNotice message={t('booking.errors.slot_taken')} />}
       {body}
       {timeZoneNote}
