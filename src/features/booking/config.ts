@@ -4,6 +4,12 @@
  */
 export const BOOKING_API_URL = process.env.EXPO_PUBLIC_BOOKING_API_URL?.trim() ?? '';
 
+/**
+ * Cloudflare Turnstile site key (public; the matching secret lives only in the Apps Script
+ * project's Script Properties as TURNSTILE_SECRET). Empty: no bot check (development).
+ */
+export const TURNSTILE_SITE_KEY = process.env.EXPO_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? '';
+
 /** In development, without a backend URL, the flow runs against made-up slots. */
 export const IS_BOOKING_MOCKED = !BOOKING_API_URL && __DEV__;
 

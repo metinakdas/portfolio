@@ -24,6 +24,8 @@ export interface BookingRequest {
   visitorTimeZone: string;
   /** Honeypot; always empty for real visitors. */
   website: string;
+  /** Cloudflare Turnstile token; empty when no site key is configured. */
+  turnstileToken: string;
 }
 
 export interface Booking {
@@ -32,7 +34,7 @@ export interface Booking {
   meetUrl: string | null;
 }
 
-export type BookingErrorCode = 'invalid' | 'slot_taken' | 'rate_limited' | 'daily_full' | 'server' | 'network';
+export type BookingErrorCode = 'invalid' | 'slot_taken' | 'rate_limited' | 'daily_full' | 'verification' | 'server' | 'network';
 
 export class BookingError extends Error {
   readonly code: BookingErrorCode;

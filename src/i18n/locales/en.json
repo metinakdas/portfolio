@@ -82,7 +82,7 @@
     },
     "rag": {
       "title": "RAG",
-      "role": "AI that <hl>doesn’t</hl> make things up",
+      "role": "AI that <hl>doesn't</hl> make things up",
       "thought": "No source, no answer."
     },
     "prompt": {
@@ -112,7 +112,7 @@
       },
       "seyirIntern": {
         "title": "Long-Term Intern",
-        "description": "Worked through real work items of in-house projects with <hl>C#</hl>, .NET and Angular, and sharpened my OOP."
+        "description": "Worked on real tasks in in-house projects with <hl>C#</hl>, .NET and Angular, and sharpened my OOP."
       },
       "seyirVolunteer": {
         "title": "Volunteer Intern",
@@ -143,7 +143,7 @@
   },
   "projects": {
     "title": "Hobby <underline_sparkle>projects</underline_sparkle>",
-    "description": "As a hobby, in my free time I build things that fix my own problems: an AI that plans routes, a fair team draw, radars that warn about price changes, and a game of battleship.",
+    "description": "In my free time I build things that fix my own problems: an AI that plans routes, a fair team draw, radars that warn about price changes, and a battleship game.",
     "featured": "My favourite",
     "live": "See it live",
     "github": "GitHub",
@@ -168,7 +168,7 @@
       },
       "evenside": {
         "title": "Evenside",
-        "tagline": "Fair team draws for five-a-side football",
+        "tagline": "Fair team draws for pickup football",
         "description": "FIFA-style player cards, a <hl>fair draw</hl> that balances ratings and positions, and a walkout-style draw show. Match scores make every next draw a little more accurate; 4v4 to 11v11, in six languages."
       },
       "battleship": {
@@ -177,7 +177,7 @@
         "description": "<hl>One codebase</hl> with Expo: web, iOS and Android. An AI opponent with three levels, pass-and-play, or online rooms with chat; six languages (Arabic right-to-left) and a day/night theme."
       },
       "tollRadar": {
-        "title": "Tariff Radar",
+        "title": "Toll Radar",
         "tagline": "Early warning for bridge and motorway tolls",
         "description": "Reads the highway authority's tariffs and official announcements every 30 minutes and warns before tolls change or crossings go <hl>free</hl> for holidays. Comes with a toll calculator on a map; the whole stack is free."
       },
@@ -189,7 +189,7 @@
     }
   },
   "skills": {
-    "title": "My <slash>Skills</slash>",
+    "title": "My <slash>skills</slash>",
     "description": "From the database to the browser: a solid back end with <hl>.NET Core and C#</hl>, a smooth front end with <hl>Angular</hl>. Click the pins to read my notes on code.",
     "descriptionMobile": "From the database to the browser: a solid back end with <hl>.NET Core and C#</hl>, a smooth front end with <hl>Angular</hl>.",
     "author": "Metin Akdaş",
@@ -294,7 +294,7 @@
     },
     "form": {
       "topic": "What's it about?",
-      "topicPlaceholder": "Pick one: project question, feedback...",
+      "topicPlaceholder": "Pick one: project question, feedback…",
       "topicOptions": {
         "meeting": "Meeting request",
         "project": "Question about my projects",
@@ -309,7 +309,7 @@
       "profile": "LinkedIn or your website (optional)",
       "profilePlaceholder": "linkedin.com/in/...",
       "comments": "Your message",
-      "commentsPlaceholder": "Hi Metin, ...",
+      "commentsPlaceholder": "Hi Metin, …",
       "submit": "Send to Metin",
       "errors": {
         "required": "Required fields missing",
@@ -321,39 +321,41 @@
   "booking": {
     "heading": "<hand>Let's talk,</hand> <underline>book a call</underline>",
     "intro": "A {{minutes}}-minute Google Meet call. Pick a day that suits you.",
-    "timeZoneTurkey": "Times are in Turkey time (GMT+3).",
-    "timeZoneSame": "Time zone: {{timeZone}} (same clock as Turkey).",
-    "timeZoneBehind": "Times are in your time ({{timeZone}}), {{hours}} h behind Turkey.",
-    "timeZoneAhead": "Times are in your time ({{timeZone}}), {{hours}} h ahead of Turkey.",
+    "timeZoneTurkey": "Times are in Türkiye time (GMT+3).",
+    "timeZoneSame": "Time zone: {{timeZone}} (same time as Türkiye).",
+    "timeZoneBehind": "Times are in your time zone ({{timeZone}}), {{hours}} h behind Türkiye.",
+    "timeZoneAhead": "Times are in your time zone ({{timeZone}}), {{hours}} h ahead of Türkiye.",
     "ownerTime": "TR {{time}}",
-    "ownerTimeSpoken": "{{time}} in Turkey",
+    "ownerTimeSpoken": "{{time}} in Türkiye",
     "previousMonth": "Previous month",
     "nextMonth": "Next month",
-    "loading": "Loading free times...",
+    "loading": "Loading free times…",
     "empty": "No free times in the coming days. Feel free to write to me through the contact form.",
     "retry": "Try again",
     "summary": "{{minutes}} min · Google Meet",
     "notes": "What would you like to talk about? (optional)",
-    "notesPlaceholder": "A short agenda...",
+    "notesPlaceholder": "A short agenda…",
     "back": "Back",
     "confirm": "Confirm the call",
-    "submitting": "Booking...",
+    "submitting": "Booking…",
     "doneTitle": "Call booked!",
     "doneText": "A calendar invite is on its way to {{email}}. Talk to you on {{date}} at {{time}}.",
     "openMeet": "Open the Meet link",
     "errors": {
       "load": "Could not load the free times.",
       "slot_taken": "That time was just taken. Please pick another one.",
-      "rate_limited": "You booked a call a moment ago. E-mail me if you need to change it.",
+      "rate_limited": "You booked a call a moment ago. Email me if you need to change it.",
       "daily_full": "Today's calls are all booked. Try again tomorrow, or send me an email.",
+      "verification": "The security check didn't go through. Could you refresh the page and try again?",
       "invalid": "Something is off with the details. Please check and try again.",
-      "server": "Something went wrong. Try again in a bit or e-mail me.",
+      "server": "Something went wrong. Try again in a bit or email me.",
       "network": "Could not connect. Check your internet and try again.",
       "notesLength": "At most 1000 characters"
     },
     "helloPrompt": "No time that suits you?",
     "helloButton": "Write a message",
-    "done": "Done"
+    "done": "Done",
+    "privacy": "Your details are only used for this call and kept in Google Calendar (outside Türkiye). To have them deleted: mail@metinakdas.com"
   },
   "popup": {
     "close": "Close",

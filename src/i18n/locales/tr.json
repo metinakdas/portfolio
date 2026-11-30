@@ -112,7 +112,7 @@
       },
       "seyirIntern": {
         "title": "Uzun Dönem Stajyer",
-        "description": "Şirket içi projelerin gerçek iş maddeleri üzerinde <hl>C#</hl>, .NET ve Angular ile çalıştım; OOP'mi geliştirdim."
+        "description": "Şirket içi projelerdeki gerçek görevler üzerinde <hl>C#</hl>, .NET ve Angular ile çalıştım; OOP bilgimi pekiştirdim."
       },
       "seyirVolunteer": {
         "title": "Gönüllü Stajyer",
@@ -132,7 +132,7 @@
       },
       "siberVatan": {
         "title": "Siber Güvenlik Eğitimi",
-        "description": "Siber Vatan programında on ay boyunca <hl>siber güvenlik</hl> eğitimi aldım ve eğitimi başarıyla tamamladım."
+        "description": "Siber Vatan programında on ay boyunca <hl>siber güvenlik</hl> eğitimi aldım ve başarıyla tamamladım."
       },
       "university": {
         "title": "Bilgisayar Mühendisliği",
@@ -143,7 +143,7 @@
   },
   "projects": {
     "title": "Hobi <underline_sparkle>projelerim</underline_sparkle>",
-    "description": "Hobi olarak, boş zamanlarımda kendi derdime çare olan şeyler yazıyorum: rota planlayan bir yapay zekâ, adil takım kurası, zamları önceden haber veren radarlar ve bir amiral battı.",
+    "description": "Boş zamanlarımda kendi derdime çare olan şeyler yazıyorum: rota planlayan bir yapay zekâ, adil takım kurası, zamları önceden haber veren radarlar ve bir amiral battı oyunu.",
     "featured": "Gözbebeğim",
     "live": "Canlı gör",
     "github": "GitHub",
@@ -161,7 +161,7 @@
         "description": "Rotalarını paylaştığın, başkalarınınkini keşfedip beğendiğin bir seyahat ağı. Yapay zekâ asistanı (Ollama + <hl>RAG</hl>) OpenStreetMap, Wikipedia ve Wikidata'dan gerçek tarihi yerleri, doğayı, restoranları ve otelleri toplayıp rotayı yalnızca bunlardan çiziyor; uydurma koordinat yok.",
         "points": {
           "realtime": "SignalR ile canlı beğeni, yorum, takip bildirimi ve çevrim içi sayacı",
-          "security": "JWT kimlik doğrulama, roller ve banlanan kullanıcıyı anında durduran global filtre",
+          "security": "JWT kimlik doğrulama, roller ve engellenen kullanıcıyı anında durduran global filtre",
           "admin": "Şikâyet, moderasyon ve istatistik ekranlı yönetici paneli",
           "map": "Leaflet haritası, sinyallerle durum yönetimi ve açık/koyu tema"
         }
@@ -288,13 +288,13 @@
       "copyFailed": "Kopyalanamadı"
     },
     "mail": {
-      "subject": "{{name}} kişisinden portföy mesajı",
+      "subject": "Portföy mesajı: {{name}}",
       "from": "Gönderen:",
       "profile": "LinkedIn / Web:"
     },
     "form": {
       "topic": "Konu ne?",
-      "topicPlaceholder": "Seç: proje sorusu, geri bildirim...",
+      "topicPlaceholder": "Seç: proje sorusu, geri bildirim…",
       "topicOptions": {
         "meeting": "Görüşme talebi",
         "project": "Projelerim hakkında soru",
@@ -309,7 +309,7 @@
       "profile": "LinkedIn ya da web siten (isteğe bağlı)",
       "profilePlaceholder": "linkedin.com/in/...",
       "comments": "Mesajın",
-      "commentsPlaceholder": "Merhaba Metin, ...",
+      "commentsPlaceholder": "Merhaba Metin, …",
       "submit": "Metin'e gönder",
       "errors": {
         "required": "Zorunlu alanlar eksik",
@@ -323,21 +323,21 @@
     "intro": "{{minutes}} dakikalık bir Google Meet görüşmesi. Sana uyan günü seç.",
     "timeZoneTurkey": "Saatler Türkiye saatiyle (GMT+3).",
     "timeZoneSame": "Saat dilimi: {{timeZone}} (Türkiye ile aynı saat).",
-    "timeZoneBehind": "Saatler senin saatinle ({{timeZone}}), Türkiye'den {{hours}} saat geride.",
-    "timeZoneAhead": "Saatler senin saatinle ({{timeZone}}), Türkiye'den {{hours}} saat ileride.",
+    "timeZoneBehind": "Saatler senin saat dilimine göre ({{timeZone}}), Türkiye'den {{hours}} saat geride.",
+    "timeZoneAhead": "Saatler senin saat dilimine göre ({{timeZone}}), Türkiye'den {{hours}} saat ileride.",
     "ownerTime": "TR {{time}}",
     "ownerTimeSpoken": "Türkiye saatiyle {{time}}",
     "previousMonth": "Önceki ay",
     "nextMonth": "Sonraki ay",
-    "loading": "Boş saatler yükleniyor...",
+    "loading": "Boş saatler yükleniyor…",
     "empty": "Önümüzdeki günlerde boş saat kalmadı. İletişim formundan bana yazabilirsin.",
     "retry": "Tekrar dene",
     "summary": "{{minutes}} dk · Google Meet",
     "notes": "Neyi konuşmak istersin? (isteğe bağlı)",
-    "notesPlaceholder": "Kısaca gündemini yaz...",
+    "notesPlaceholder": "Kısaca gündemini yaz…",
     "back": "Geri",
     "confirm": "Görüşmeyi onayla",
-    "submitting": "Ayarlanıyor...",
+    "submitting": "Ayarlanıyor…",
     "doneTitle": "Görüşme ayarlandı!",
     "doneText": "Takvim daveti {{email}} adresine gönderildi. {{date}}, saat {{time}} görüşmek üzere.",
     "openMeet": "Meet bağlantısını aç",
@@ -346,6 +346,7 @@
       "slot_taken": "Seçtiğin saat az önce doldu. Lütfen başka bir saat seç.",
       "rate_limited": "Kısa süre önce zaten bir görüşme ayarladın. Değişiklik için bana e-posta atabilirsin.",
       "daily_full": "Bugünlük görüşme sayısı doldu. Yarın tekrar deneyebilir ya da bana e-posta atabilirsin.",
+      "verification": "Güvenlik doğrulaması tamamlanamadı. Sayfayı yenileyip tekrar dener misin?",
       "invalid": "Bilgilerde bir sorun var. Kontrol edip tekrar dene.",
       "server": "Bir şeyler ters gitti. Biraz sonra tekrar dene ya da bana e-posta at.",
       "network": "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.",
@@ -353,7 +354,8 @@
     },
     "helloPrompt": "Uygun saat yok mu?",
     "helloButton": "Mesaj yaz",
-    "done": "Tamam"
+    "done": "Tamam",
+    "privacy": "Bilgilerin yalnızca bu görüşme için kullanılır ve Google Takvim'de (yurt dışı) saklanır. Silinmesi için: mail@metinakdas.com"
   },
   "popup": {
     "close": "Kapat",

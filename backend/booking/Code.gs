@@ -2,7 +2,7 @@
  * Booking API for the portfolio site (Google Apps Script web app).
  *
  * GET  ?action=availability  -> { ok, slotMinutes, timeZone, slots: [ISO UTC start, ...] }
- * POST { start, name, email, notes, language, visitorTimeZone, website }
+ * POST { start, name, email, notes, language, visitorTimeZone, website, turnstileToken }
  *                            -> { ok, booking: { start, end, meetUrl } } | { ok: false, error }
  *
  * The client sends the POST body as text/plain so the browser does not send a
@@ -63,6 +63,28 @@ function mailboxKey(email) {
   if (domain === 'googlemail.com') domain = 'gmail.com';
   if (domain === 'gmail.com') local = local.replace(/\./g, '');
   return local + '@' + domain;
+}
+
+/**
+ * Asks Cloudflare whether the Turnstile token from the booking form is genuine and fresh.
+ * Without a TURNSTILE_SECRET Script Property the check is off (returns true).
+ */
+function passesTurnstile(token) {
+  const secret = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
+  if (!secret) return true;
+  if (!token || token.length > 2048) return false;
+  try {
+    const response = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'post',
+      payload: { secret: secret, response: token },
+      muteHttpExceptions: true,
+    });
+    const result = JSON.parse(response.getContentText() || '{}');
+    return result.success === true;
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
 }
 
 /** Short fixed-length fingerprint of a string, for use in cache keys. */
@@ -149,6 +171,10 @@ function doPost(e) {
       // An unreadable cache entry is ignored; the live check below decides.
     }
   }
+
+  // Bot check (Cloudflare Turnstile). Switched on by saving the widget's secret key as the
+  // Script Property TURNSTILE_SECRET (Project Settings → Script Properties); never in this file.
+  if (!passesTurnstile(String(request.turnstileToken || ''))) return respond({ ok: false, error: 'verification' });
 
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10 * 1000)) return respond({ ok: false, error: 'server' });

@@ -5,7 +5,7 @@ type ApiFailure = { ok: false; error?: BookingErrorCode };
 type AvailabilityResponse = ({ ok: true } & Availability) | ApiFailure;
 type BookingResponse = { ok: true; booking: Booking } | ApiFailure;
 
-const KNOWN_ERRORS: readonly BookingErrorCode[] = ['invalid', 'slot_taken', 'rate_limited', 'daily_full', 'server', 'network'];
+const KNOWN_ERRORS: readonly BookingErrorCode[] = ['invalid', 'slot_taken', 'rate_limited', 'daily_full', 'verification', 'server', 'network'];
 
 const request = async <T extends { ok: boolean }>(url: string, init?: RequestInit, timeoutMs = REQUEST_TIMEOUT_MS): Promise<Extract<T, { ok: true }>> => {
   const controller = new AbortController();

@@ -3,10 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { bookingApi } from './bookingApi';
 import type { Availability } from './types';
 
-export type AvailabilityState =
-  | { status: 'loading' }
-  | { status: 'error' }
-  | { status: 'ready'; availability: Availability };
+export type AvailabilityState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; availability: Availability };
 
 /** Free slots from the booking backend, with a `reload` for retries and after a slot is lost. */
 export const useAvailability = () => {

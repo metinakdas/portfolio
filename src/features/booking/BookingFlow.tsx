@@ -19,11 +19,7 @@ import type { Booking, DayKey, IsoDateTime, MonthKey } from './types';
 import { useAvailability } from './useAvailability';
 import { useBookingTimeText } from './useBookingTimeText';
 
-type Step =
-  | { name: 'day' }
-  | { name: 'time'; day: DayKey }
-  | { name: 'details'; slot: IsoDateTime }
-  | { name: 'done'; booking: Booking; email: string };
+type Step = { name: 'day' } | { name: 'time'; day: DayKey } | { name: 'details'; slot: IsoDateTime } | { name: 'done'; booking: Booking; email: string };
 
 /** "‹ 27 Kasım Cuma": goes one step back. */
 function BackRow({ label, onPress }: { label: string; onPress: () => void }) {

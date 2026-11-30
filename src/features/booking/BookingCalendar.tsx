@@ -64,15 +64,7 @@ function MonthArrow({ direction, isDisabled, onPress }: { direction: 'previous' 
 }
 
 /** Monday-first month grid; only days with a free slot can be picked. */
-export function BookingCalendar({
-  month,
-  minMonth,
-  maxMonth,
-  onMonthChange,
-  availableDays,
-  selectedDay,
-  onSelectDay,
-}: BookingCalendarProps) {
+export function BookingCalendar({ month, minMonth, maxMonth, onMonthChange, availableDays, selectedDay, onSelectDay }: BookingCalendarProps) {
   const { i18n } = useTranslation();
   const { rem } = useBreakpoint();
   const language = i18n.language;
@@ -124,13 +116,7 @@ export function BookingCalendar({
                     cursor: isAvailable ? 'pointer' : 'not-allowed',
                     borderWidth: isAvailable ? 2 : 0,
                     borderColor: colors.black,
-                    backgroundColor: isSelected
-                      ? colors.black
-                      : !isAvailable
-                        ? 'transparent'
-                        : (state as HoverState).hovered
-                          ? colors.limeSoft
-                          : colors.white,
+                    backgroundColor: isSelected ? colors.black : !isAvailable ? 'transparent' : (state as HoverState).hovered ? colors.limeSoft : colors.white,
                   },
                 ]}
               >
