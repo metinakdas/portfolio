@@ -54,9 +54,20 @@ function SceneVideo({ isOnScreen }: { isOnScreen: boolean }) {
   }, [isOnScreen, player]);
 
   // Sized with width/height on purpose: on web an absolute-fill style doesn't reach the <video> element.
+  // playsInline: without it iPhone Safari opens the video in its own full-screen player as soon as
+  // a tap lets it start. It is a backdrop, never a player: no full screen, no picture in picture.
   return (
     <View style={StyleSheet.absoluteFill}>
-      <VideoView player={player} style={{ width: '100%', height: '100%' }} contentFit="cover" nativeControls={false} pointerEvents="none" />
+      <VideoView
+        player={player}
+        style={{ width: '100%', height: '100%' }}
+        contentFit="cover"
+        nativeControls={false}
+        playsInline
+        fullscreenOptions={{ enable: false }}
+        allowsPictureInPicture={false}
+        pointerEvents="none"
+      />
     </View>
   );
 }
