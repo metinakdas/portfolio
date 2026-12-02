@@ -23,9 +23,15 @@ const EDGE_COVERS = [
 /**
  * On web the poster comes from a fixed address that public/index.html preloads
  * (scripts/copy-rive-wasm.mjs copies it there), so it is on its way before the
- * JavaScript has even started.
+ * JavaScript has even started. The HTML lets the browser pick a smaller copy on
+ * phones; the app reuses the one it picked, so the picture isn't downloaded twice.
  */
-const POSTER = Platform.OS === 'web' ? { uri: '/hero/scene-poster.webp' } : images.hero.scenePoster;
+function webPoster() {
+  const picked = typeof document === 'undefined' ? null : document.querySelector<HTMLImageElement>('#app-loader .sk-scene img');
+  return { uri: picked?.currentSrc || '/hero/scene-poster.webp' };
+}
+
+const POSTER = Platform.OS === 'web' ? webPoster() : images.hero.scenePoster;
 
 /**
  * The looping video itself. Playback starts once the view is mounted (on web,

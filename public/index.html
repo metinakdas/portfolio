@@ -46,8 +46,12 @@
       sync with src/constants/fontSources.web.ts. Low priority: nothing is drawn
       with them until the JavaScript runs, so the first picture and the scripts go first.
     -->
-    <!-- The largest image of the first screen (see HeroVideo.tsx). -->
-    <link rel="preload" href="/hero/scene-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+    <!--
+      The largest image of the first screen (see HeroVideo.tsx). Phones get a smaller copy:
+      the sizes match the .sk-scene width below (phones: min(150vw, 40rem); wider screens: 97.06rem, about 108vw).
+      Keep imagesrcset/imagesizes the same as the srcset/sizes of the .sk-scene picture.
+    -->
+    <link rel="preload" href="/hero/scene-poster.webp" as="image" type="image/webp" imagesrcset="/hero/scene-poster-900.webp 900w, /hero/scene-poster-1200.webp 1200w, /hero/scene-poster.webp 1800w" imagesizes="(max-width: 767px) min(150vw, 640px), 108vw" fetchpriority="high" />
     <link rel="preload" href="/fonts/TitanOne-Regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
     <link rel="preload" href="/fonts/Knewave-Regular.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
     <link rel="preload" href="/fonts/Caveat-Bold.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
@@ -292,7 +296,7 @@
       <div class="sk sk-text2"></div>
       <div class="sk sk-button1"></div>
       <div class="sk sk-button2"></div>
-      <div class="sk sk-scene"><img src="/hero/scene-poster.webp" alt="" fetchpriority="high" decoding="async" /></div>
+      <div class="sk sk-scene"><img src="/hero/scene-poster.webp" srcset="/hero/scene-poster-900.webp 900w, /hero/scene-poster-1200.webp 1200w, /hero/scene-poster.webp 1800w" sizes="(max-width: 767px) min(150vw, 640px), 108vw" alt="" fetchpriority="high" decoding="async" /></div>
       <div class="loader-fail" id="app-loader-fail" role="alert" hidden>
         <span>Sayfa yüklenemedi. Bağlantını kontrol edip tekrar dener misin?<br />The page couldn't load. Please check your connection and try again.</span>
         <button type="button" id="app-loader-reload">Yeniden yükle / Reload</button>
