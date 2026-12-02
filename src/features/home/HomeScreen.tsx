@@ -13,6 +13,7 @@ import { PopupProvider, usePopup } from '@/providers/PopupProvider';
 import { ScrollProvider, useScroll } from '@/providers/ScrollProvider';
 import { loadRestOfPageNow, prefetchBelowTheFold } from '@/utils/prefetch';
 
+import { BackToTop } from './components/BackToTop';
 import { ScrollCue } from './components/ScrollCue';
 import { HeroSection } from './sections/HeroSection';
 
@@ -159,6 +160,7 @@ function HomeContent() {
         {mountedBlocks < BLOCKS.length && !hasFailed && <SectionLoader />}
       </Animated.ScrollView>
       {isMobile && <ScrollCue />}
+      {!isPopupWanted && <BackToTop />}
       {/* In the main bundle on purpose: a press on a button must open its popup at once, with nothing to download first. */}
       {isPopupWanted && <Popups />}
     </View>

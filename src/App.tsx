@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 
+import { CursorTrail } from '@/components/ui/CursorTrail';
 import { FONT_SOURCES } from '@/constants/fontSources';
 import { colors } from '@/constants/theme';
 import { HomeScreen } from '@/features/home/HomeScreen';
@@ -83,6 +84,7 @@ export function App() {
     <View style={{ flex: 1, backgroundColor: colors.white }}>
       <StatusBar style="dark" />
       {isHome ? <HomeScreen /> : <NotFoundScreen onGoHome={goHome} />}
+      <CursorTrail />
     </View>
   );
 }

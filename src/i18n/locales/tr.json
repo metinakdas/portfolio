@@ -19,6 +19,7 @@
     "main": "Ana menü"
   },
   "common": {
+    "backToTop": "Başa dön",
     "soon": "YAKINDA",
     "loading": "Yükleniyor…",
     "loadError": "Sayfanın devamı yüklenemedi. Bağlantını kontrol edip tekrar dener misin?",

@@ -19,6 +19,7 @@
     "main": "Main menu"
   },
   "common": {
+    "backToTop": "Back to top",
     "soon": "SOON",
     "loading": "Loading…",
     "loadError": "The rest of the page couldn't be loaded. Please check your connection and try again.",

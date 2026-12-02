@@ -31,6 +31,8 @@
   Cache-Control: public, max-age=604800
 /hero/*
   Cache-Control: public, max-age=604800
+/cursor/*
+  Cache-Control: public, max-age=604800
 # loader.js starts the app (it adds the page's scripts): it must always match the current page.
 /loader/*
   Cache-Control: no-cache

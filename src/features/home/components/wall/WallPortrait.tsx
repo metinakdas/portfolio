@@ -38,7 +38,7 @@ export function WallPortrait({ frame }: { frame: WallFrame }) {
       <Pressable
         accessibilityRole="image"
         // Not a Tab stop: it only shows a thought bubble on hover or tap (screen readers still get its name).
-        {...({ tabIndex: -1 } as object)}
+        {...({ tabIndex: -1, dataSet: { cursor: 'pointer' } } as object)}
         accessibilityLabel={t(`wall.${frame.id}.title`)}
         onHoverIn={() => cycle?.hoverIn(frame.id)}
         onHoverOut={() => cycle?.hoverOut()}

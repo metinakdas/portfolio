@@ -71,6 +71,78 @@
         overflow: hidden;
       }
       /*
+        The site's own 3D cursors (public/cursor, 32px with a 2x copy): the arrow
+        everywhere, the pointing hand over what can be clicked. Keep the clickable
+        list in sync with CLICKABLE in src/components/ui/CursorTrail.tsx; things that
+        react to a click without a button or link role opt in with
+        dataSet={{ cursor: 'pointer' }} (data-cursor="pointer"). Hotspots: the arrow's
+        tip (4 1) and the fingertip (12 1). Browsers that don't take image-set() in a
+        cursor keep the plain url() line; text fields keep the text cursor. The
+        clickable list sits in :where() (no specificity), so the disabled rule wins.
+      */
+      *,
+      *::before,
+      *::after {
+        cursor: url('/cursor/arrow.png') 4 1, auto !important;
+        cursor: image-set(url('/cursor/arrow.png') 1x, url('/cursor/arrow@2x.png') 2x) 4 1, auto !important;
+      }
+      :where(a[href], button, [role='button'], [role='link'], [role='tab'], [role='switch'], [role='checkbox'], [role='radio'], [role='menuitem'], [role='option'], label[for], select, summary, [data-cursor='pointer']),
+      :where(a[href], button, [role='button'], [role='link'], [role='tab'], [role='switch'], [role='checkbox'], [role='radio'], [role='menuitem'], [role='option'], label[for], select, summary, [data-cursor='pointer']) * {
+        cursor: url('/cursor/pointer.png') 12 1, pointer !important;
+        cursor: image-set(url('/cursor/pointer.png') 1x, url('/cursor/pointer@2x.png') 2x) 12 1, pointer !important;
+      }
+      :is(:disabled, [aria-disabled='true']),
+      :is(:disabled, [aria-disabled='true']) * {
+        cursor: url('/cursor/arrow.png') 4 1, auto !important;
+        cursor: image-set(url('/cursor/arrow.png') 1x, url('/cursor/arrow@2x.png') 2x) 4 1, auto !important;
+      }
+      input,
+      textarea,
+      [contenteditable='true'] {
+        cursor: text !important;
+      }
+      /*
+        Thin, quiet scrollbars on mouse screens: no track, a narrow rounded
+        half-transparent bar that gets darker and a little wider under the mouse.
+        Phones keep their own overlay bars. Chrome ignores the ::-webkit-scrollbar
+        rules once scrollbar-color/-width are set, so those go to Firefox only.
+      */
+      @media (hover: hover) and (pointer: fine) {
+        ::-webkit-scrollbar {
+          width: 10px;
+          height: 10px;
+        }
+        ::-webkit-scrollbar-track,
+        ::-webkit-scrollbar-corner {
+          background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+          min-height: 40px;
+          border: 3px solid transparent;
+          border-radius: 10px;
+          background: rgba(0, 0, 0, 0.3) padding-box;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+          border-width: 2px;
+          background-color: rgba(0, 0, 0, 0.55);
+        }
+        ::-webkit-scrollbar-thumb:active {
+          background-color: rgba(0, 0, 0, 0.7);
+        }
+        @supports not selector(::-webkit-scrollbar) {
+          * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+          }
+        }
+        /* The menu bar lies over the page's scroll area: keep it off the scrollbar (Navbar.tsx). */
+        @supports selector(::-webkit-scrollbar) {
+          #site-nav {
+            right: 10px !important;
+          }
+        }
+      }
+      /*
         What can be highlighted (dragging the mouse, Ctrl+A) is the real text
         only. Pictures, drawings and animations belong to the page: they cannot
         be selected or dragged out. Controls stay clickable and focusable, they

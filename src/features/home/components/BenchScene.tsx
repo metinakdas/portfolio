@@ -160,6 +160,7 @@ function SceneLetter({ glyph, letter, bench }: { glyph: string; letter: BenchLet
       accessible={false}
       tabIndex={-1}
       aria-hidden
+      {...({ dataSet: { cursor: 'pointer' } } as object)}
       onHoverIn={() => {
         setIsHovered(true);
         start();
