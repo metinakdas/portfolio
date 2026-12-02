@@ -8,7 +8,6 @@ import { images, videos } from '@/assets/images';
 import { colors } from '@/constants/theme';
 import { useOnScreen } from '@/hooks/useOnScreen';
 import { usePageReady } from '@/hooks/usePageReady';
-import { prefersReducedMotion } from '@/utils/motion';
 
 /**
  * Strips (px) laid over the video's edges, reaching a little outside and inside it.
@@ -74,8 +73,7 @@ export function HeroVideo({ style }: { style?: StyleProp<ViewStyle> }) {
     <View ref={ref} style={style} pointerEvents="none">
       {/* The first view's largest images: fetched right away, not lazily. */}
       <Image accessibilityLabel="" source={POSTER} contentFit="cover" loading="eager" priority="high" style={StyleSheet.absoluteFill} />
-      {/* With reduced motion the poster stays; the video is not loaded at all. */}
-      {isPageReady && !prefersReducedMotion() && <SceneVideo isOnScreen={isOnScreen} />}
+      {isPageReady && <SceneVideo isOnScreen={isOnScreen} />}
       <Image accessibilityLabel="" source={overlay} contentFit="cover" loading="eager" priority="high" style={StyleSheet.absoluteFill} />
       {/*
         Browsers that hand the video to a hardware overlay can show a thin line

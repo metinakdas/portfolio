@@ -123,21 +123,6 @@
         outline-offset: 3px;
         border-radius: 4px;
       }
-      /*
-        Visitors who ask their system for less motion: CSS animations and
-        transitions end at once (the app also holds back its video, Lottie and
-        Rive playback, see src/utils/motion.ts).
-      */
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
-      }
       ::selection {
         background-color: #ddfc69;
         color: #000000;
@@ -276,11 +261,6 @@
         color: #ffffff;
         font: inherit;
         cursor: pointer;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #app-loader .sk::after {
-          display: none;
-        }
       }
     </style>
     <!-- Without JavaScript the skeleton would hide the note in <body> for good. -->

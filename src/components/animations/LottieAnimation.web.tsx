@@ -5,7 +5,6 @@ import { StyleSheet, View } from 'react-native';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useOnScreen } from '@/hooks/useOnScreen';
 import { usePageReady } from '@/hooks/usePageReady';
-import { prefersReducedMotion } from '@/utils/motion';
 
 import type { LottieAnimationProps } from './LottieAnimation.types';
 
@@ -39,8 +38,7 @@ export function LottieAnimation({ src, assetsPath, speed = 1, style, fallback }:
 
   useEffect(() => {
     const container = playerRef.current as unknown as HTMLElement | null;
-    // With reduced motion and a still to show, the player is never created.
-    if (!container || !isPageReady || (fallback !== undefined && prefersReducedMotion())) {
+    if (!container || !isPageReady) {
       return;
     }
 

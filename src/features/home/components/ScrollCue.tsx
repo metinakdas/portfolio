@@ -113,7 +113,6 @@ export function ScrollCue() {
         position,
       ]}
     >
-      {/* The bounce is a CSS animation, which the page's reduced-motion rule turns off. */}
       <View style={styles.bounce}>
         <Pressable
           accessibilityRole="button"

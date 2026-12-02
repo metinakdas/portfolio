@@ -174,8 +174,7 @@ const isPointedAt = (state: unknown) => Boolean((state as PressState).hovered ||
 /**
  * The lime marker loop around a name. It stays around the current section, and
  * is drawn in from left to right while the pointer (or keyboard focus) is on any
- * other link, wiping back when it leaves (a clip transition; the site's
- * reduced-motion rule makes it instant).
+ * other link, wiping back when it leaves (a clip transition).
  */
 function MarkerRing({ isDrawn }: { isDrawn: boolean }) {
   return (

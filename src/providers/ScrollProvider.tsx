@@ -4,7 +4,6 @@ import { Animated, Platform, type NativeScrollEvent, type NativeSyntheticEvent, 
 import type { SectionId } from '@/constants/sections';
 import { DESKTOP_NAV_HEIGHT_REM } from '@/constants/theme';
 import { getNavRem, getRem, isCompactNav } from '@/hooks/useBreakpoint';
-import { prefersReducedMotion } from '@/utils/motion';
 
 type ScrollViewInstance = ComponentRef<typeof ScrollView>;
 type ViewInstance = ComponentRef<typeof View>;
@@ -129,7 +128,7 @@ export function ScrollProvider({ children }: PropsWithChildren) {
           }
           const target = Math.max(0, isGoingUp ? sectionTop - menuBarHeight() : sectionTop);
           if (lastTarget === null || Math.abs(target - lastTarget) > 2) {
-            scrollView.scrollTo({ y: target, animated: !prefersReducedMotion() });
+            scrollView.scrollTo({ y: target, animated: true });
             lastTarget = target;
             stableCount = 0;
           } else {
@@ -175,7 +174,7 @@ export function ScrollProvider({ children }: PropsWithChildren) {
         pendingSection.current = { id, at: Date.now() };
         buildTrigger.current?.();
         // Move at once, so the press visibly does something: down to where the page is being built.
-        scrollViewRef.current?.scrollToEnd({ animated: !prefersReducedMotion() });
+        scrollViewRef.current?.scrollToEnd({ animated: true });
         return;
       }
       pendingSection.current = null;
@@ -193,7 +192,7 @@ export function ScrollProvider({ children }: PropsWithChildren) {
   const scrollToTop = useCallback(() => {
     followToken.current += 1;
     pendingSection.current = null;
-    scrollViewRef.current?.scrollTo({ y: 0, animated: !prefersReducedMotion() });
+    scrollViewRef.current?.scrollTo({ y: 0, animated: true });
   }, []);
 
   const value = useMemo(

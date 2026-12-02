@@ -7,7 +7,6 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { useOnScreen } from '@/hooks/useOnScreen';
 import { usePageReady } from '@/hooks/usePageReady';
 import { canUseWebGL2 } from '@/utils/webgl';
-import { prefersReducedMotion } from '@/utils/motion';
 
 import type { RiveAnimationProps } from './RiveAnimation.types';
 
@@ -32,8 +31,7 @@ export function RiveAnimation({ src, artboard, stateMachine = 'State Machine 1',
   // The runtime (its JavaScript chunk and ~800 KB of WebAssembly) is only fetched after the page has loaded.
   const isPageReady = usePageReady();
   const still = placeholder !== undefined ? { uri: placeholder } : fallback;
-  // With reduced motion and a still to show, the animation is never loaded.
-  const hasBeenNear = (eager || hasBeenOnScreen) && isPageReady && !(still !== undefined && prefersReducedMotion());
+  const hasBeenNear = (eager || hasBeenOnScreen) && isPageReady;
   const [isReady, setIsReady] = useState(false);
   const [isStillLoaded, setIsStillLoaded] = useState(false);
   const handleReady = useCallback(() => setIsReady(true), []);
