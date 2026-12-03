@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 
+import { ClickTracker } from '@/components/ClickTracker';
 import { CursorTrail } from '@/components/ui/CursorTrail';
 import { FONT_SOURCES } from '@/constants/fontSources';
 import { colors } from '@/constants/theme';
@@ -85,6 +86,7 @@ export function App() {
       <StatusBar style="dark" />
       {isHome ? <HomeScreen /> : <NotFoundScreen onGoHome={goHome} />}
       <CursorTrail />
+      <ClickTracker />
     </View>
   );
 }

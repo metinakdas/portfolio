@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
 import { colors } from '@/constants/theme';
+import { CLICKABLE, DISABLED } from '@/utils/clickable';
 
 const SIZE = 12;
 /** Share of the remaining distance the dot covers per 60 Hz frame: lower trails further behind. */
@@ -13,10 +14,6 @@ const HOVER_SCALE = 1.8;
  * mouse can leave and re-enter them on every move, and the dot would keep pulsing.
  */
 const SHRINK_DELAY = 150;
-/** Same list as the pointing-hand cursor in public/index.html. */
-const CLICKABLE =
-  'a[href], button, [role="button"], [role="link"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="menuitem"], [role="option"], label[for], select, summary, [data-cursor="pointer"]';
-const DISABLED = ':disabled, [aria-disabled="true"]';
 /** The side colour of the site's 3D arrow cursor (public/cursor/arrow.png). */
 const ARROW_BLUE = '#38c6ee';
 const FRAME_MS = 1000 / 60;

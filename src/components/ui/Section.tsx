@@ -28,6 +28,8 @@ export function Section({ id, height, style, pointerEvents, children }: PropsWit
     <View
       ref={id ? (node) => registerSection(id, node) : undefined}
       pointerEvents={pointerEvents}
+      // data-section: the click statistics (ClickTracker) record which section a click was in.
+      {...(id ? ({ dataSet: { section: id } } as object) : null)}
       style={[{ width: '100%', position: 'relative' }, height !== undefined && { height: height * rem }, style]}
     >
       {children}

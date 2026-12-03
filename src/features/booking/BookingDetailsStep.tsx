@@ -9,6 +9,7 @@ import { FormField, TextField } from '@/features/contact/FormControls';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { getCurrentLanguage } from '@/i18n';
 import { useSubmitGuard } from '@/hooks/useSubmitGuard';
+import { trackEvent } from '@/utils/analytics';
 
 import { bookingApi } from './bookingApi';
 import { TURNSTILE_SITE_KEY } from './config';
@@ -86,6 +87,7 @@ export function BookingDetailsStep({ slot, slotMinutes, timeZone, onBack, onBook
         website: values.website,
         turnstileToken: turnstileToken.current,
       });
+      trackEvent('Görüşme planlandı');
       onBooked(booking, email);
     } catch (error) {
       const code = error instanceof BookingError ? error.code : 'server';

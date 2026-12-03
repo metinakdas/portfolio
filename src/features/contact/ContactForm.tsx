@@ -6,6 +6,7 @@ import { PillButton } from '@/components/ui/PillButton';
 import { CONTACT_EMAIL } from '@/constants/links';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { usePopup } from '@/providers/PopupProvider';
+import { trackEvent } from '@/utils/analytics';
 import { openLink } from '@/utils/openLink';
 
 import { EmailCopyRow } from './EmailCopyRow';
@@ -73,6 +74,7 @@ export function ContactForm({ withTopic = false, isTwoColumn = false, initialTop
     const body = lines.join('\n');
     const url = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     lastSentAt.current = Date.now();
+    trackEvent('Mesaj formu gönderildi');
     openLink(url);
     setValues(EMPTY_CONTACT_FORM);
     openPopup('thanks');

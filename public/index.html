@@ -59,6 +59,13 @@
     <link rel="preload" href="/fonts/InterTight-Medium.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
     <link rel="preload" href="/fonts/InterTight-SemiBold.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
     <link rel="preload" href="/fonts/InterTight-Bold.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <!--
+      Visitor statistics (Umami Cloud, EU region): cookie-free and anonymous. Counts visits
+      and the clicks recorded by src/components/ClickTracker.tsx. data-domains: only the
+      live site is counted (not local builds); data-exclude-search: addresses are stored
+      without their query string. Allowed in public/_headers (script-src, connect-src).
+    -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="861969e9-0156-4257-947a-666ca79f75f9" data-domains="metinakdas.com" data-exclude-search="true"></script>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       html,
@@ -73,7 +80,7 @@
       /*
         The site's own 3D cursors (public/cursor, 32px with a 2x copy): the arrow
         everywhere, the pointing hand over what can be clicked. Keep the clickable
-        list in sync with CLICKABLE in src/components/ui/CursorTrail.tsx; things that
+        list in sync with CLICKABLE in src/utils/clickable.ts; things that
         react to a click without a button or link role opt in with
         dataSet={{ cursor: 'pointer' }} (data-cursor="pointer"). Hotspots: the arrow's
         tip (4 1) and the fingertip (12 1). Browsers that don't take image-set() in a
