@@ -24,11 +24,29 @@ const destinationOf = (element: Element): string | undefined => {
   }
 };
 
+/** Where the search for a nearby heading stops: the section itself, the menu bar, a popup, the page. */
+const BOUNDARY = '[data-section], #site-nav, [aria-modal="true"], [role="dialog"], main, body';
+const MAX_ITEM = 80;
+
+/**
+ * The heading nearest to a clicked element (the card or block it belongs to), so that
+ * buttons with the same text tell apart, e.g. "Detayları sor" on which project.
+ */
+const itemOf = (element: Element): string | undefined => {
+  for (let node = element.parentElement; node && !node.matches(BOUNDARY); node = node.parentElement) {
+    const heading = [...node.querySelectorAll('[role="heading"]')].find((candidate) => !element.contains(candidate));
+    const text = heading?.textContent?.replace(/\s+/g, ' ').trim();
+    if (text) return text.slice(0, MAX_ITEM);
+  }
+  return undefined;
+};
+
 /**
  * Records every click on something clickable (buttons, links, the playful wall and
  * bench items) in the visitor statistics, named by its visible text or accessible
- * name, with the part of the page it is in. Only fixed page text is sent, never
- * what a visitor typed. Web only; renders nothing.
+ * name, with the part of the page it is in and the nearest heading (its card or
+ * block). Only fixed page text is sent, never what a visitor typed. Web only;
+ * renders nothing.
  */
 export function ClickTracker() {
   useEffect(() => {
@@ -45,6 +63,8 @@ export function ClickTracker() {
         return;
       }
       const data: Record<string, string> = { place: placeOf(target) };
+      const item = itemOf(target);
+      if (item && item !== label) data.item = item;
       const destination = destinationOf(target);
       if (destination) data.to = destination;
       trackEvent(label, data);
