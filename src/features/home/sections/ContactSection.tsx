@@ -1,5 +1,6 @@
 import { Image } from 'expo-image';
-import { View } from 'react-native';
+import { useState } from 'react';
+import { View, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { images } from '@/assets/images';
@@ -21,6 +22,10 @@ import { BenchScene } from '../components/BenchScene';
 
 /** Extra height (rem) the mobile contact box needs for the booking flow. */
 const MOBILE_BOOKING_SPACE = 2.2;
+/** Height (rem) of the phone's booking box before MOBILE_BOOKING_SPACE is added. */
+const MOBILE_BOOKING_BOX = 34.9;
+/** Height (rem) of the desktop booking box, inside the building's form frame. */
+const DESKTOP_BOOKING_BOX = 35;
 
 /** "Find me here" note: hand-drawn braces and arrow, with the words written in code. */
 function FindMeNote({ x, y, w, h, fontSize }: { x: number; y: number; w: number; h: number; fontSize: number }) {
@@ -56,10 +61,13 @@ function FindMeNote({ x, y, w, h, fontSize }: { x: number; y: number; w: number;
 export function ContactSection() {
   const { t } = useTranslation();
   const { rem, isMobile } = useBreakpoint();
+  const [bookingHeight, setBookingHeight] = useState(0);
 
   if (isMobile) {
     // The booking flow is taller than the message form: the frame grows and the scene below moves down.
-    const shift = IS_BOOKING_ENABLED ? MOBILE_BOOKING_SPACE : 0;
+    // It grows further while the form needs more room (error messages, the bot check's box).
+    const overflow = Math.max(0, bookingHeight / rem - (MOBILE_BOOKING_BOX + MOBILE_BOOKING_SPACE));
+    const shift = IS_BOOKING_ENABLED ? MOBILE_BOOKING_SPACE + Math.ceil(overflow * 4) / 4 : 0;
     return (
       <Section id="contact" height={66.81 + shift}>
         {/* The frame, the pillar, the bench and its people arrive as one scene, never piece by piece. */}
@@ -83,8 +91,8 @@ export function ContactSection() {
           {IS_BOOKING_ENABLED ? <ContactBookingHeading /> : <ContactHeading />}
         </View>
         {IS_BOOKING_ENABLED ? (
-          <View style={[placeAt(rem, { x: -9.39, y: 7.49, w: 18.78, h: 34.9 + shift }), { zIndex: 4 }]}>
-            <ContactBooking />
+          <View style={[placeAt(rem, { x: -9.39, y: 7.49, w: 18.78, h: MOBILE_BOOKING_BOX + shift }), { zIndex: 4 }]}>
+            <ContactBooking onContentHeight={setBookingHeight} />
           </View>
         ) : (
           <View style={[placeAt(rem, { x: -9.39, y: 7.49, w: 18.78 }), { zIndex: 4 }]}>
@@ -134,8 +142,16 @@ export function ContactSection() {
         {IS_BOOKING_ENABLED ? <ContactBookingHeading /> : <ContactHeading />}
       </View>
       {IS_BOOKING_ENABLED ? (
-        <View style={[placeAt(rem, { x: -27.3, y: 21.76, w: 20.69, h: 35 }), { zIndex: 4 }]}>
-          <ContactBooking />
+        // The frame is part of the building drawing and cannot grow: when the form needs more room than the
+        // box (error messages, the bot check's box), its contents scroll inside the frame instead of spilling out.
+        <View
+          style={[
+            placeAt(rem, { x: -27.3, y: 21.76, w: 20.69, h: DESKTOP_BOOKING_BOX }),
+            { zIndex: 4 },
+            bookingHeight > DESKTOP_BOOKING_BOX * rem + 1 ? ({ overflowY: 'auto', paddingRight: 0.5 * rem } as ViewStyle) : null,
+          ]}
+        >
+          <ContactBooking onContentHeight={setBookingHeight} />
         </View>
       ) : (
         <View style={[placeAt(rem, { x: -27.3, y: 21.76, w: 20.69 }), { zIndex: 4 }]}>

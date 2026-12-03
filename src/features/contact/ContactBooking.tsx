@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -28,16 +29,31 @@ export function ContactBookingHeading() {
  * Contents of the contact box: booking a call comes first; a message is a
  * small button underneath that opens the message form with "meeting request"
  * already picked, for visitors whom no free slot suits.
+ *
+ * `onContentHeight` gets the height (px) the contents need, which can be more than
+ * the box: error messages and the bot check's box appear only while the form is
+ * filled in. The phone layout grows the box (and its frame) to fit.
  */
-export function ContactBooking() {
+export function ContactBooking({ onContentHeight }: { onContentHeight?: (height: number) => void }) {
   const { t } = useTranslation();
   const { rem } = useBreakpoint();
   const { openPopup } = usePopup();
+  const heights = useRef({ flow: 0, prompt: 0 });
+
+  const report = (part: 'flow' | 'prompt', height: number) => {
+    heights.current[part] = height;
+    onContentHeight?.(heights.current.flow + rem + heights.current.prompt);
+  };
 
   return (
     <View style={{ flex: 1, justifyContent: 'space-between', gap: rem }}>
-      <BookingFlow />
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 0.6 * rem }}>
+      <View onLayout={(event) => report('flow', event.nativeEvent.layout.height)}>
+        <BookingFlow />
+      </View>
+      <View
+        onLayout={(event) => report('prompt', event.nativeEvent.layout.height)}
+        style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 0.6 * rem }}
+      >
         <AppText variant="small">{t('booking.helloPrompt')}</AppText>
         <PillButton label={t('booking.helloButton')} variant="light" size="small" onPress={() => openPopup('order', { topic: 'meeting' })} />
       </View>
