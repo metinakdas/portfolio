@@ -17,7 +17,8 @@ export interface Project {
   status: ProjectStatus;
   /** Technologies, as their proper names. */
   stack: readonly string[];
-  links: { github?: string; live?: string };
+  /** `demo` is a playable early build of a project that is still being made (shown as "See the demo"). */
+  links: { github?: string; live?: string; demo?: string };
   /** The featured project gets the wide card with a highlight list. */
   isFeatured?: boolean;
 }
@@ -55,7 +56,7 @@ export const PROJECTS: readonly Project[] = [
     accent: colors.yellow,
     status: 'wip',
     stack: ['Expo', 'React Native', 'TypeScript', 'Vitest'],
-    links: { github: `${GITHUB}/viking-battleship` },
+    links: { github: `${GITHUB}/viking-battleship`, demo: 'https://amiral-batti.pages.dev/lobby' },
   },
   {
     id: 'tollRadar',

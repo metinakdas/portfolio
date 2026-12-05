@@ -105,16 +105,17 @@ export function ProjectCard({ project, style }: ProjectCardProps) {
   const isPressed = isHovered && windowWidth >= breakpoints.tablet;
   const isWide = Boolean(project.isFeatured) && !isMobile;
   const key = `projects.items.${project.id}` as const;
+  const playHref = project.links.live ?? project.links.demo;
 
   const buttons = (
     <View style={{ flexDirection: isMobile ? 'column' : 'row', gap: 0.75 * rem, marginTop: 'auto', paddingTop: 1.25 * rem }}>
-      {project.links.live && (
-        <PillButton label={t('projects.live')} variant="dark" href={project.links.live} style={{ flex: isMobile ? undefined : 1 }} />
+      {playHref && (
+        <PillButton label={t(project.links.live ? 'projects.live' : 'projects.demo')} variant="dark" href={playHref} style={{ flex: isMobile ? undefined : 1 }} />
       )}
       {project.links.github && (
         <PillButton label={t('projects.github')} variant="light" href={project.links.github} style={{ flex: isMobile ? undefined : 1 }} />
       )}
-      {!project.links.live && !project.links.github && (
+      {!playHref && !project.links.github && (
         <PillButton label={t('projects.ask')} variant="prime" onPress={() => openPopup('order')} style={{ flex: isMobile ? undefined : 1 }} />
       )}
     </View>
