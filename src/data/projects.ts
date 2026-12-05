@@ -53,9 +53,9 @@ export const PROJECTS: readonly Project[] = [
     caption: 'AMİRAL BATTI',
     paper: colors.skySoft,
     accent: colors.yellow,
-    status: 'live',
-    stack: ['Expo', 'React Native', 'TypeScript', 'Vitest', 'Cloudflare Pages'],
-    links: { github: `${GITHUB}/viking-battleship`, live: 'https://amiral-batti.pages.dev/lobby' },
+    status: 'wip',
+    stack: ['Expo', 'React Native', 'TypeScript', 'Vitest'],
+    links: { github: `${GITHUB}/viking-battleship` },
   },
   {
     id: 'tollRadar',
